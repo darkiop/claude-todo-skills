@@ -3,29 +3,40 @@
 
 Aufruf: python3 ~/.claude/skills/todo-init/check_todo.py [TODO.md ...]
 """
+import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from todo_common import ID_RE, ROW_RE, zellen  # noqa: E402
+
 STATUS = {"🔵 Offen", "🟡 In Arbeit", "🟢 Erledigt", "⚪ Zurückgestellt", "🔴 Blockiert"}
 PRIO = {"🔥 Hoch", "🔸 Mittel", "🔹 Niedrig"}
-ID = re.compile(r"^[A-Z]-\d+[a-z]?$")
 HASHES = re.compile(r"^[0-9a-f]{7,40}(, [0-9a-f]{7,40})*$")
-ROW = re.compile(r"^\|\s*[A-Z]-\d")
+# Hash in Text: mind. eine Ziffer und ein Buchstabe a-f, damit Woerter wie "deadbeef" nicht zaehlen
+HASH_IM_TEXT = re.compile(r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b")
 
 
 def pruefe(pfad):
     fehler, warnungen, ids = [], [], {}
-    zeilen = open(pfad, encoding="utf-8").read().split("\n")
-    gruppen = set(re.findall(r"\*\*([A-Z])\*\*", "\n".join(zeilen).split("## Gruppen")[-1]))
-    for n, z in enumerate(zeilen, 1):
-        if not ROW.match(z):
+    text = open(pfad, encoding="utf-8").read()
+    zeilen = text.split("\n")
+    if "## Gruppen" not in text:
+        fehler.append(f"{pfad}: Abschnitt '## Gruppen' fehlt")
+    gruppen = set(re.findall(r"\*\*([A-Z])\*\*", text.split("## Gruppen")[-1]))
+    tabelle = [(n, z) for n, z in enumerate(zeilen, 1) if z.startswith("|")]
+    if not tabelle or not tabelle[0][1].startswith("| ID") or len(tabelle) < 2 or not tabelle[1][1].startswith("|--"):
+        fehler.append(f"{pfad}: Tabellenkopf '| ID | ...' mit Trennzeile fehlt")
+    for n, z in tabelle[2:]:
+        if not ROW_RE.match(z):
+            fehler.append(f"{pfad}:{n}: Tabellenzeile ohne gueltige ID (Format X-01)")
             continue
-        zellen = [c.strip() for c in z.strip().strip("|").split("|")]
-        if len(zellen) != 6:
-            fehler.append(f"{pfad}:{n}: {len(zellen)} Zellen statt 6 (ein `|` im Text? Escapen oder umschreiben)")
+        c = zellen(z)
+        if len(c) != 6:
+            fehler.append(f"{pfad}:{n}: {len(c)} Zellen statt 6 (ein `|` im Text? Escapen oder umschreiben)")
             continue
-        i, summary, desc, prio, commit, status = zellen
-        if not ID.match(i):
+        i, summary, desc, prio, commit, status = c
+        if not ID_RE.match(i):
             fehler.append(f"{pfad}:{n}: ungueltige ID {i!r}")
         if i in ids:
             fehler.append(f"{pfad}:{n}: ID {i} doppelt (erste in Zeile {ids[i]})")
@@ -40,7 +51,7 @@ def pruefe(pfad):
             fehler.append(f"{pfad}:{n}: {i} Status {status!r} nicht in der Legende")
         if commit and not HASHES.match(commit):
             fehler.append(f"{pfad}:{n}: {i} Commit-Zelle {commit!r}: nur Kurz-Hashes, kommagetrennt, ohne Backticks")
-        if re.search(r"\b[0-9a-f]{7,40}\b", desc) and re.search(r"\b[0-9a-f]{7,40}\b", desc).group(0).strip("0123456789") != "":
+        if HASH_IM_TEXT.search(desc):
             warnungen.append(f"{pfad}:{n}: {i} Hash in der Description (gehoert in die Spalte Commit)")
         if status == "🟢 Erledigt" and not commit:
             warnungen.append(f"{pfad}:{n}: {i} erledigt ohne Commit")
@@ -61,4 +72,5 @@ def main():
     sys.exit(0 if ok else 1)
 
 
-main()
+if __name__ == "__main__":
+    main()

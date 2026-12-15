@@ -9,7 +9,7 @@ Argumente: eine TODO-ID (`T-35`) und optional der Weg (`plan` oder `superpowers`
 
 ## 1. Eintrag laden
 
-1. `TODO.md` im Projektstamm lesen, Zeile mit der ID suchen. Nicht gefunden: abbrechen und ähnliche IDs nennen.
+1. `TODO.md` im Projektstamm lesen, Zeile mit der ID suchen. Nicht gefunden: in `TODO-done.md` (gleiches Verzeichnis) suchen. Dort vorhanden: melden, dass der Eintrag erledigt und archiviert ist, und nachfragen, ob er erneut bearbeitet werden soll (Zeile dann zurück nach `TODO.md` verschieben). Sonst abbrechen und ähnliche IDs nennen.
 2. Status prüfen. 🟢 Erledigt: nachfragen, ob wirklich erneut bearbeitet werden soll. 🔴 Blockiert: Grund aus der Description nennen und nachfragen. ⚪ Zurückgestellt: nachfragen.
 3. Projektregeln lesen, soweit vorhanden (`AGENTS.md`, `CLAUDE.md`, `migration/README.md` o. Ä.). Dort genannte Verträge und „Nicht ändern“-Listen gelten.
 4. Summary, Description, Prio und Verweise (andere IDs, Links, Dateipfade) zusammenfassen. Verwiesene Einträge ebenfalls lesen.
@@ -18,7 +18,7 @@ Argumente: eine TODO-ID (`T-35`) und optional der Weg (`plan` oder `superpowers`
 
 Jede Umsetzung läuft in einem **eigenen Branch**, nie direkt auf dem Ausgangsbranch.
 
-- **Ausgangsbranch** = der beim Start ausgecheckte Branch (`git branch --show-current`), nicht zwingend `main` oder `master`. Dorthin wird am Ende zurückgemergt. Detached HEAD: abbrechen und nachfragen.
+- **Ausgangsbranch** = der beim Start ausgecheckte Branch (`git branch --show-current`), nicht zwingend `main` oder `master`. Dorthin wird am Ende zurückgemergt. Detached HEAD: abbrechen und nachfragen. Beginnt der aktuelle Branch mit `todo/` (eine Umsetzung läuft): nicht stillschweigend davon abzweigen, sondern mit `AskUserQuestion` fragen: „Abbrechen“ oder „Erst auf den Ausgangsbranch wechseln“ (`git config --get branch.<aktueller-branch>.todo-base`); gewechselt wird nur ohne uncommittete Änderungen.
 - **Branch-Name:** `todo/<ID>-<kurzer-slug>` aus der Summary (Kleinbuchstaben, ASCII, Bindestriche, höchstens 40 Zeichen), z. B. `todo/t-35-startseiten-hero`. Existiert er schon: nachfragen (fortsetzen oder neuer Name).
 - **Zeitpunkt:** Der Branch entsteht erst **nach Planfreigabe** und vor der ersten Änderung (Planmodus und Brainstorming sind schreibfrei bzw. schreiben nur Entwurfsdateien). Mit `git switch -c todo/<ID>-<slug>`, danach den Ausgangsbranch festhalten: `git config branch.todo/<ID>-<slug>.todo-base <Ausgangsbranch>` (damit `todo-add` später neue Einträge dorthin committet), ohne Worktree, außer der Nutzer verlangt es.
 - **Saubere Basis:** Vor dem Anlegen `git status --short` prüfen. Uncommittete Änderungen vorhanden: dem Nutzer nennen und fragen (mitnehmen, stashen oder abbrechen); nie stillschweigend mitcommitten oder verwerfen.
