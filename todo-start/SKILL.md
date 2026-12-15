@@ -86,8 +86,13 @@ Kein `EnterPlanMode`: Die Superpowers-Skills schreiben Entwurf und Plan als Date
    Diese Änderung als letzten Commit im Branch (`Mark <ID> done`).
 3. **Freigabe einholen** mit `AskUserQuestion`, bevor irgendetwas gemergt wird. Vorher kurz zeigen: Branch, Commit-Liste (`git log --oneline <Ausgangsbranch>..HEAD`), geänderte Dateien (`git diff --stat`), Prüfergebnis. Optionen: „Mergen nach `<Ausgangsbranch>`“, „Branch behalten, noch nicht mergen“, „Änderungen nötig“. Ohne Zustimmung bleibt alles im Branch.
 4. **Nach Freigabe mergen:** `git switch <Ausgangsbranch>`, dann `git merge --no-ff todo/<ID>-<slug>` (Merge-Commit `Merge todo/<ID>-<slug>`). Bei Konflikten nicht eigenmächtig lösen, sondern dem Nutzer zeigen. Danach `git status` prüfen.
-5. **Aufräumen nur auf Nachfrage:** den gemergten Branch löschen (`git branch -d`) erst, wenn der Nutzer zustimmt. Nie pushen, außer der Nutzer verlangt es.
-6. **Kurzbericht:** was geändert, wie geprüft, Branch und Merge-Stand, was offen.
+5. **Aufräumen (Dialog):** direkt nach erfolgreichem Merge (Schritt 4, `git status` sauber) mit `AskUserQuestion` (Multi-Select) fragen, was aufgeräumt wird. Optionen:
+   - „Branch lokal löschen“ (Empfohlen): `git branch -d todo/<ID>-<slug>`, nie `-D`; schlägt es fehl, melden und stehen lassen.
+   - „Worktree entfernen“: `git worktree remove`, nur anbieten, wenn `git worktree list` einen Worktree für den Branch zeigt; läuft vor dem Branch-Löschen.
+   - „Erledigte Einträge archivieren“: Skill `todo-archive` (`TODO.md` nach `TODO-done.md`). Ändert beide Dateien im Ausgangsbranch, ohne Commit (Regel: nie auf dem Ausgangsbranch committen); im Bericht nennen.
+   - „Nichts aufräumen“: schließt die übrigen aus. Ohne Zustimmung bleibt alles stehen.
+   Reihenfolge der Ausführung: Worktree, Branch, Archiv. Nie pushen, außer der Nutzer verlangt es.
+6. **Kurzbericht:** was geändert, wie geprüft, Branch und Merge-Stand, was aufgeräumt wurde (bei Archivierung: uncommittete Änderungen in `TODO.md` und `TODO-done.md`), was offen.
 
 ## Regeln
 
