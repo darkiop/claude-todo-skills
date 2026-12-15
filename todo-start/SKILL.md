@@ -9,8 +9,8 @@ Argumente: eine TODO-ID (`T-35`) und optional der Weg (`plan` oder `superpowers`
 
 ## 1. Eintrag laden
 
-1. `TODO.md` im Projektstamm lesen, Zeile mit der ID suchen. Nicht gefunden: in `TODO-done.md` (gleiches Verzeichnis) suchen. Dort vorhanden: melden, dass der Eintrag erledigt und archiviert ist, und nachfragen, ob er erneut bearbeitet werden soll (Zeile dann zurück nach `TODO.md` verschieben). Sonst abbrechen und ähnliche IDs nennen.
-2. Status prüfen. 🟢 Erledigt: nachfragen, ob wirklich erneut bearbeitet werden soll. 🔴 Blockiert: Grund aus der Description nennen und nachfragen. ⚪ Zurückgestellt: nachfragen.
+1. `TODO.md` im Projektstamm lesen, Zeile mit der ID suchen. Nicht gefunden: in `TODO-done.md` (gleiches Verzeichnis) suchen. Dort vorhanden: melden, dass der Eintrag erledigt und archiviert ist, und per `AskUserQuestion` nachfragen, ob er erneut bearbeitet werden soll (Zeile dann zurück nach `TODO.md` verschieben). Sonst abbrechen und ähnliche IDs nennen.
+2. Status prüfen. Jeweils per `AskUserQuestion` nachfragen: 🟢 Erledigt: ob wirklich erneut bearbeitet werden soll. 🔴 Blockiert: Grund aus der Description nennen. ⚪ Zurückgestellt: ob fortgefahren werden soll.
 3. Projektregeln lesen, soweit vorhanden (`AGENTS.md`, `CLAUDE.md`, `migration/README.md` o. Ä.). Dort genannte Verträge und „Nicht ändern“-Listen gelten.
 4. Summary, Description, Prio und Verweise (andere IDs, Links, Dateipfade) zusammenfassen. Verwiesene Einträge ebenfalls lesen.
 
@@ -18,10 +18,10 @@ Argumente: eine TODO-ID (`T-35`) und optional der Weg (`plan` oder `superpowers`
 
 Jede Umsetzung läuft in einem **eigenen Branch**, nie direkt auf dem Ausgangsbranch.
 
-- **Ausgangsbranch** = der beim Start ausgecheckte Branch (`git branch --show-current`), nicht zwingend `main` oder `master`. Dorthin wird am Ende zurückgemergt. Detached HEAD: abbrechen und nachfragen. Beginnt der aktuelle Branch mit `todo/` (eine Umsetzung läuft): nicht stillschweigend davon abzweigen, sondern mit `AskUserQuestion` fragen: „Abbrechen“ oder „Erst auf den Ausgangsbranch wechseln“ (`git config --get branch.<aktueller-branch>.todo-base`); gewechselt wird nur ohne uncommittete Änderungen.
-- **Branch-Name:** `todo/<ID>-<kurzer-slug>` aus der Summary (Kleinbuchstaben, ASCII, Bindestriche, höchstens 40 Zeichen), z. B. `todo/t-35-startseiten-hero`. Existiert er schon: nachfragen (fortsetzen oder neuer Name).
+- **Ausgangsbranch** = der beim Start ausgecheckte Branch (`git branch --show-current`), nicht zwingend `main` oder `master`. Dorthin wird am Ende zurückgemergt. Detached HEAD: abbrechen und per `AskUserQuestion` nachfragen. Beginnt der aktuelle Branch mit `todo/` (eine Umsetzung läuft): nicht stillschweigend davon abzweigen, sondern mit `AskUserQuestion` fragen: „Abbrechen“ oder „Erst auf den Ausgangsbranch wechseln“ (`git config --get branch.<aktueller-branch>.todo-base`); gewechselt wird nur ohne uncommittete Änderungen.
+- **Branch-Name:** `todo/<ID>-<kurzer-slug>` aus der Summary (Kleinbuchstaben, ASCII, Bindestriche, höchstens 40 Zeichen), z. B. `todo/t-35-startseiten-hero`. Existiert er schon: per `AskUserQuestion` fragen (fortsetzen oder neuer Name).
 - **Zeitpunkt:** Der Branch entsteht erst **nach Planfreigabe** und vor der ersten Änderung (Planmodus und Brainstorming sind schreibfrei bzw. schreiben nur Entwurfsdateien). Mit `git switch -c todo/<ID>-<slug>`, danach den Ausgangsbranch festhalten: `git config branch.todo/<ID>-<slug>.todo-base <Ausgangsbranch>` (damit `todo-add` später neue Einträge dorthin committet), ohne Worktree, außer der Nutzer verlangt es.
-- **Saubere Basis:** Vor dem Anlegen `git status --short` prüfen. Uncommittete Änderungen vorhanden: dem Nutzer nennen und fragen (mitnehmen, stashen oder abbrechen); nie stillschweigend mitcommitten oder verwerfen.
+- **Saubere Basis:** Vor dem Anlegen `git status --short` prüfen. Uncommittete Änderungen vorhanden: dem Nutzer nennen und per `AskUserQuestion` fragen (mitnehmen, stashen oder abbrechen); nie stillschweigend mitcommitten oder verwerfen.
 - **Spec und Plan:** gehören zum TODO und werden **immer** committet, als erster Commit im Branch (`Add spec and plan for <ID>`, nur diese Dateien, gezielt `git add`). Sie entstehen vor dem Branch als untracked Dateien unter `docs/superpowers/specs/` und `docs/superpowers/plans/` und wandern beim `git switch -c` unverändert mit. Weg A schreibt den freigegebenen Plan ebenfalls dorthin (`docs/superpowers/plans/YYYY-MM-DD-<ID>-<slug>.md`), damit er im Branch liegt; eine Spec gibt es dort nicht. Ändern sich Spec oder Plan später (Abweichung bei der Umsetzung), die Datei nachziehen und mit dem passenden Commit einchecken. Der Abschlussbericht nennt die Pfade.
 - **Commit-Nachrichten:** immer mit dem Skill `caveman-commit` erzeugen (Conventional Commits, Betreff höchstens 50 Zeichen, Body nur wenn das Warum nicht offensichtlich ist), mit der TODO-ID im Betreff oder Scope (`fix(header): tighten spacing (T-35)`) und der Co-Author-Zeile aus dem Systemhinweis. Gilt für alle Commits dieses Skills (Spec und Plan, Status, Umsetzung, `Mark <ID> done`); Merge-Commit `Merge todo/<ID>-<slug>` bleibt wie er ist.
 - **Commits im Branch:** in sinnvollen Schritten. Keine fremden Änderungen mitcommitten (gezielt `git add <Dateien>`).
@@ -100,3 +100,4 @@ Kein `EnterPlanMode`: Die Superpowers-Skills schreiben Entwurf und Plan als Date
 - Nie auf dem Ausgangsbranch committen; nie mergen, pushen oder Branches löschen ohne Freigabe.
 - Struktur von `TODO.md` unverändert lassen (Spalten, Legenden, Gruppen).
 - IDs nie umbenennen oder wiederverwenden.
+- **Rückfragen:** Jede Rückfrage an den Nutzer (Bestätigung, „Passt das so?“, Auswahl) per `AskUserQuestion`, nie als Freitext. Ja/Nein-Frage: „Ja“ zuerst mit „(Empfohlen)“, dann „Nein“; sonst die konkreten Alternativen, Empfehlung zuerst. „Other“ für eine eigene Antwort ergänzt die UI.

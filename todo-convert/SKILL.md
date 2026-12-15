@@ -5,7 +5,7 @@ description: Liest eine bestehende, anders aufgebaute TODO-Datei (Checkboxen, Li
 
 # todo convert `<Pfad>`
 
-Argument: Pfad zur alten Datei (`TODO.md`, `docs/todo.txt` …). Ohne Argument: im Projektstamm nach `TODO*`, `TASKS*`, `ROADMAP*`, `BACKLOG*` suchen und nachfragen.
+Argument: Pfad zur alten Datei (`TODO.md`, `docs/todo.txt` …). Ohne Argument: im Projektstamm nach `TODO*`, `TASKS*`, `ROADMAP*`, `BACKLOG*` suchen und per `AskUserQuestion` nachfragen.
 
 Zielformat ist das von `todo-init` (Vorlage dort). Die alte Datei bleibt unverändert, solange der Nutzer nichts anderes entscheidet.
 
@@ -38,7 +38,7 @@ Erledigte Einträge ohne Hash: mit `git log --grep` oder `git log -S` nach einem
 
 Eine Runde `AskUserQuestion`, höchstens 4 Fragen, nur was aus der Quelle nicht folgt:
 
-- **Gruppen:** vorgeschlagene Buchstaben und Namen bestätigen (aus Abschnitten abgeleitet). Ein Buchstabe je Gruppe, eindeutig.
+- **Gruppen:** vorgeschlagene Buchstaben und Namen per Dialog bestätigen lassen (aus Abschnitten abgeleitet). Ein Buchstabe je Gruppe, eindeutig.
 - **Prio-Standard:** wenn die Quelle keine Priorität hat (🔸 Mittel vorbelegt).
 - **Reihenfolge:** neueste zuerst, nach Status gruppiert oder Quellreihenfolge beibehalten.
 - **Zieldatei:** neben die Quelle als `TODO.new.md`, Quelle ersetzen (Sicherung `TODO.old.md`) oder anderer Pfad.
@@ -58,3 +58,7 @@ Ist alles eindeutig, ohne Fragen weitermachen.
 1. Zählen: Anzahl Einträge in der Quelle gegen Zeilen im Ziel. Abweichungen nennen (zusammengelegte, verworfene, nicht erkannte Einträge).
 2. `python3 ~/.claude/skills/todo-init/check_todo.py <Zieldatei>` ausführen; Fehler beheben. Stichprobe: Tabelle hat überall 6 Spalten, keine doppelten IDs, Status- und Prio-Werte stammen aus den Legenden.
 3. Kurzbericht: Zieldatei, Anzahl Einträge je Status, Gruppen mit Buchstaben, Annahmen (Standard-Prio, geratene Zuordnungen), Unklares zur manuellen Durchsicht.
+
+## Regeln
+
+- **Rückfragen:** Jede Rückfrage an den Nutzer (Bestätigung, „Passt das so?“, Auswahl) per `AskUserQuestion`, nie als Freitext. Ja/Nein-Frage: „Ja“ zuerst mit „(Empfohlen)“, dann „Nein“; sonst die konkreten Alternativen, Empfehlung zuerst. „Other“ für eine eigene Antwort ergänzt die UI.

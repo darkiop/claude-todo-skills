@@ -10,7 +10,7 @@ Argument: freier Text zum neuen Eintrag (Problem, Idee, Fundstelle). Gibt es noc
 ## 1. Vorbereiten
 
 1. `TODO.md` lesen: Gruppen (Abschnitt `## Gruppen`), höchste vergebene Nummer je Gruppe, Stil der vorhandenen Descriptions.
-2. Übergebenen Text auswerten und daraus Entwürfe ableiten: Summary, Description, Gruppe, Prio. Dubletten prüfen: ähnlicher offener Eintrag vorhanden? Dann nennen und fragen, ob ergänzen statt neu anlegen.
+2. Übergebenen Text auswerten und daraus Entwürfe ableiten: Summary, Description, Gruppe, Prio. Dubletten prüfen: ähnlicher offener Eintrag vorhanden? Dann nennen und per `AskUserQuestion` fragen, ob ergänzen statt neu anlegen.
 3. Kurz im Code prüfen (nur lesen), wenn Dateipfade, Ursache oder Ist-Zustand schnell feststellbar sind. Der Eintrag soll konkret sein: Fundstelle, Ursache, Lösungsansatz mit Dateipfaden in Backticks.
 
 ## 2. Fragerunde (kurz)
@@ -37,7 +37,7 @@ Ist sonst alles klar, nur die Brainstorming-Frage stellen (sie entfällt nie). K
 0. **Zielbranch und Arbeitsbaum bestimmen** (bevor etwas geschrieben wird). Der Eintrag gehört auf den **Ausgangsbranch**, nie auf einen `todo/*`-Umsetzungsbranch:
    - Aktueller Branch (`git branch --show-current`) beginnt nicht mit `todo/`: er ist der Ausgangsbranch. Arbeitsbaum = das Projektverzeichnis, wie bisher.
    - Aktueller Branch beginnt mit `todo/` (eine Umsetzung läuft): Ausgangsbranch aus `git config --get branch.<aktueller-branch>.todo-base` lesen (setzt `todo-start` beim Anlegen). Fehlt der Wert: mit `AskUserQuestion` fragen, welcher lokale Nicht-`todo/*`-Branch es ist; als Empfehlung den nehmen, der den aktuellen Branch als Vorfahren hat und am wenigsten Commits davor liegt (`git rev-list --count <b>..HEAD`). Arbeitsbaum dann: ist der Ausgangsbranch in einem anderen Worktree ausgecheckt (`git worktree list`), dieses Verzeichnis, sonst ein temporärer Worktree `git worktree add <scratchpad>/todo-add-<ID> <Ausgangsbranch>`. Der laufende Umsetzungsbranch und sein Arbeitsverzeichnis bleiben unberührt (kein Checkout, kein Stash).
-   - Detached HEAD: nachfragen.
+   - Detached HEAD: per `AskUserQuestion` nachfragen.
    Alle folgenden Schritte (ID bestimmen, Datei ändern, Prüfen, Committen) laufen im Arbeitsbaum. Die Datei dort ist die maßgebliche `TODO.md`.
 
 1. ID: Gruppenbuchstabe plus nächste freie Nummer der Gruppe, zweistellig (`T-36`). Nie eine vorhandene oder frühere Nummer verwenden. Wegen paralleler Sitzungen und Branches die höchste Nummer aus **allen** Branches bestimmen: `git grep -ohE '^\| <Buchstabe>-[0-9]+' $(git for-each-ref --format='%(refname)' refs/heads) -- <TODO-Datei>` und das Maximum plus 1 nehmen (nicht nur die Datei im Arbeitsverzeichnis). Auch `TODO-done.md` im selben Verzeichnis einbeziehen (Pfadliste `-- <TODO-Datei> <TODO-done-Datei>`): `todo-archive` verschiebt erledigte Einträge dorthin, ihre IDs dürfen nicht neu vergeben werden.
@@ -46,7 +46,7 @@ Ist sonst alles klar, nur die Brainstorming-Frage stellen (sie entfällt nie). K
 4. Position: ist die Tabelle nach Gruppen sortiert (Ergebnis von `todo-sort`, Standard), den Eintrag an den **Anfang seines Gruppenblocks** setzen (Nummern absteigend). Sonst oben, direkt unter der Kopfzeile (neueste zuerst), sofern die Datei nicht erkennbar anders sortiert ist.
 5. Struktur der Datei sonst unverändert lassen.
 6. **Prüfen:** `python3 ~/.claude/skills/todo-init/check_todo.py <TODO-Datei>` ausführen; bei Fehler beheben, erst dann committen.
-7. **Committen:** Nur die TODO-Datei, nichts anderes. Ist das Verzeichnis kein Git-Repo oder die Datei ignoriert, überspringen und das melden. Auf dem **Ausgangsbranch** (im Arbeitsbaum aus Schritt 0), nie auf einem `todo/*`-Branch. Danach einen temporär angelegten Worktree wieder entfernen (`git worktree remove`). Gezielt `git add -- <TODO-Datei>` und `git commit -m "<Nachricht>" -- <TODO-Datei>`, damit andere gestagte oder geänderte Dateien nicht mitgehen. Hatte die Datei vor dem Eintragen schon fremde uncommittete Änderungen (`git diff -- <Datei>` vorher prüfen), vorher nachfragen, ob sie mitcommittet werden sollen. Nachricht mit dem Skill `caveman-commit` erzeugen (Conventional Commits, Betreff höchstens 50 Zeichen), z. B. `docs(todo): add T-36 header spacing`, mit der Co-Author-Zeile aus dem Systemhinweis. Nicht pushen.
+7. **Committen:** Nur die TODO-Datei, nichts anderes. Ist das Verzeichnis kein Git-Repo oder die Datei ignoriert, überspringen und das melden. Auf dem **Ausgangsbranch** (im Arbeitsbaum aus Schritt 0), nie auf einem `todo/*`-Branch. Danach einen temporär angelegten Worktree wieder entfernen (`git worktree remove`). Gezielt `git add -- <TODO-Datei>` und `git commit -m "<Nachricht>" -- <TODO-Datei>`, damit andere gestagte oder geänderte Dateien nicht mitgehen. Hatte die Datei vor dem Eintragen schon fremde uncommittete Änderungen (`git diff -- <Datei>` vorher prüfen), vorher per `AskUserQuestion` nachfragen, ob sie mitcommittet werden sollen. Nachricht mit dem Skill `caveman-commit` erzeugen (Conventional Commits, Betreff höchstens 50 Zeichen), z. B. `docs(todo): add T-36 header spacing`, mit der Co-Author-Zeile aus dem Systemhinweis. Nicht pushen.
 
 ## 5. Rückmeldung
 
@@ -59,3 +59,7 @@ Erst nach der Rückmeldung aus Abschnitt 5 (ein temporärer Worktree aus 4.0 ist
 - **Kein Dialog**, nur Hinweis auf `/todo-start <ID>`, wenn der Eintrag nicht committet wurde (4.7 übersprungen) oder beim Start ein `todo/*`-Branch aktiv war (dann: „nach Abschluss der laufenden Umsetzung“). `todo-start` soll vom Ausgangsbranch aus starten, nicht mitten in einer Umsetzung.
 - Sonst `AskUserQuestion`: „Direkt mit `todo-start <ID>` starten?“ Optionen „Nein, nur eintragen“ und „Ja, mit todo-start starten“. Enthält die Description den Marker `Weg: Superpowers`: „Ja“ zuerst und mit „(Empfohlen)“, sonst „Nein“ zuerst.
 - **Ja:** Skill `todo-start` mit der neuen ID aufrufen (Weg-Wahl und Marker-Auswertung macht `todo-start`). **Nein:** enden.
+
+## Regeln
+
+- **Rückfragen:** Jede Rückfrage an den Nutzer (Bestätigung, „Passt das so?“, Auswahl) per `AskUserQuestion`, nie als Freitext. Ja/Nein-Frage: „Ja“ zuerst mit „(Empfohlen)“, dann „Nein“; sonst die konkreten Alternativen, Empfehlung zuerst. „Other“ für eine eigene Antwort ergänzt die UI.

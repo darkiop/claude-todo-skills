@@ -9,7 +9,7 @@ Erzeugt eine `TODO.md` in genau dieser Struktur. Pflegeregeln stehen unten.
 
 ## Ablauf
 
-1. Prüfen, ob im Projektstamm schon eine `TODO.md` existiert. Wenn ja: nicht überschreiben, Nutzer fragen (ergänzen, ersetzen oder abbrechen).
+1. Prüfen, ob im Projektstamm schon eine `TODO.md` existiert. Wenn ja: nicht überschreiben, Nutzer per `AskUserQuestion` fragen (ergänzen, ersetzen oder abbrechen).
 2. Gruppen festlegen: aus Argumenten, sonst aus dem Projekt ableiten (Verzeichnisse, `AGENTS.md`/`CLAUDE.md`) und kurz mit dem Nutzer abstimmen. Jede Gruppe hat einen Buchstaben (T Theme, A Barrierefreiheit, P Plugin, B Betrieb sind nur Beispiele).
 3. Falls der Nutzer erste Aufgaben nennt: als Zeilen eintragen, sonst die Tabelle ohne Zeilen anlegen.
 4. Datei schreiben. Sprache: Deutsch, außer das Projekt nutzt eine andere.
@@ -52,3 +52,7 @@ Zeilenformat (eine Zeile je Eintrag, Spalte Commit leer, solange es keinen Commi
 ## Prüfskript (nach jedem Schreiben ausführen)
 
 `python3 ~/.claude/skills/todo-init/check_todo.py [TODO.md ...]` prüft: 6 Zellen je Zeile, gültige und eindeutige IDs, Prio und Status aus den Legenden, Commit-Zelle nur Hashes, Gruppe in der Legende, Hinweise auf Hashes in der Description und erledigte Einträge ohne Commit. Exit 1 bei Fehlern. Jeder Skill, der eine TODO-Datei schreibt (`todo-init`, `todo-add`, `todo-start`, `todo-sort`, `todo-convert`, `todo-archive`), führt es danach aus und behebt Fehler, bevor er committet oder Erfolg meldet. Fehler nie durchreichen.
+
+## Regeln
+
+- **Rückfragen:** Jede Rückfrage an den Nutzer (Bestätigung, „Passt das so?“, Auswahl) per `AskUserQuestion`, nie als Freitext. Ja/Nein-Frage: „Ja“ zuerst mit „(Empfohlen)“, dann „Nein“; sonst die konkreten Alternativen, Empfehlung zuerst. „Other“ für eine eigene Antwort ergänzt die UI.
