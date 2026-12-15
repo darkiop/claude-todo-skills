@@ -16,7 +16,7 @@ Gleiches Verhalten wie `/todo-start` ohne Argument. Argument `all`: auch erledig
 3. Sortierung: Status (🟡, 🔵, 🔴, ⚪, 🟢), dann Prio (🔥, 🔸, 🔹), dann ID absteigend.
 4. Ausgabe als kompakte Tabelle `ID | Summary | Prio | Status` (bei `all` zusätzlich `Commit`). Description nicht ausgeben. Darunter eine Zeile mit Anzahl je Status.
 5. Keine Einträge in der Auswahl: das sagen und, ohne `all`, auf `/todo-list all` hinweisen.
-6. Danach mit `AskUserQuestion` fragen, welcher Eintrag umgesetzt werden soll (die obersten bis zu 4 der Liste als Optionen, „Other“ für eine andere ID, Option „Keinen“). Auswahl: `todo-start` mit der gewählten ID aufrufen. Bei „Keinen“ enden.
+6. Danach mit `AskUserQuestion` fragen, welcher Eintrag umgesetzt werden soll (die obersten bis zu 3 der Liste als Optionen plus „Keinen“, höchstens 4 Optionen; „Other“ für eine andere ID). Auswahl: `todo-start` mit der gewählten ID aufrufen. Bei „Keinen“ enden.
 
 ## Regeln
 

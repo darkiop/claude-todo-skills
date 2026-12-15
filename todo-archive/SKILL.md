@@ -10,7 +10,7 @@ Verschiebt alle Zeilen mit Status 🟢 Erledigt aus der TODO-Datei in `TODO-done
 ## Ablauf
 
 1. Datei lesen. Fehlt sie: abbrechen und `todo-init` nennen.
-2. Mit dem Skript unten verschieben, nicht von Hand. Zuerst immer `--dry` laufen lassen und das Ergebnis dem Nutzer nennen (Anzahl, IDs). Keine erledigten Einträge: das melden und enden.
+2. Mit dem Skript (Abschnitt „Skript“) verschieben, nicht von Hand. Zuerst immer `--dry` laufen lassen und das Ergebnis dem Nutzer nennen (Anzahl, IDs). Keine erledigten Einträge: das melden und enden.
 3. Ohne `--dry` im Aufruf: danach den echten Lauf ausführen. Bei `--dry` hier enden.
 4. Prüfen: `python3 ~/.claude/skills/todo-init/check_todo.py <TODO.md> <TODO-done.md>` ausführen (Fehler beheben bzw. melden). Dann (`git diff --stat`): Zeilenzahl in `TODO.md` sank genau um die Zahl der verschobenen Einträge, `TODO-done.md` stieg um dieselbe Zahl, keine ID doppelt oder verloren.
 5. Nicht committen und nicht pushen. Im Bericht nennen, dass beide Dateien geändert sind.
@@ -26,52 +26,7 @@ Verschiebt alle Zeilen mit Status 🟢 Erledigt aus der TODO-Datei in `TODO-done
 
 ## Skript
 
-```bash
-python3 - "$DATEI" "$MODUS" <<'PY'
-import re, sys, os
-pfad = sys.argv[1]
-dry = len(sys.argv) > 2 and sys.argv[2] == "--dry"
-text = open(pfad, encoding="utf-8").read()
-zeilen = text.split("\n")
-row = re.compile(r"^\|\s*([A-Z])-(\d+)([a-z]*)\s*\|")
-fertig = [i for i, z in enumerate(zeilen) if row.match(z) and "🟢" in z.rstrip().rstrip("|").split("|")[-1]]
-if not fertig:
-    print("keine erledigten Eintraege"); sys.exit(0)
-ziel = os.path.join(os.path.dirname(os.path.abspath(pfad)), "TODO-done.md")
-if os.path.exists(ziel):
-    dt = open(ziel, encoding="utf-8").read().split("\n")
-else:
-    kopf_ende = next(i for i, z in enumerate(zeilen) if z.startswith("|--"))
-    dt = list(zeilen[:kopf_ende + 1])
-    dt[0] = "# TODOs (erledigt)"
-    gi = next((i for i, z in enumerate(zeilen) if z.startswith("## Gruppen")), None)
-    dt += [""] + (zeilen[gi:] if gi is not None else [])
-vorhandene = {m.group(0) for z in dt if (m := re.match(r"^\|\s*[A-Z]-\d+[a-z]*\s*\|", z))}
-neu = [zeilen[i] for i in fertig if row.match(zeilen[i]).group(0) not in vorhandene]
-uebersprungen = [zeilen[i].split("|")[1].strip() for i in fertig if row.match(zeilen[i]).group(0) in vorhandene]
-verschoben = {i for i in fertig if zeilen[i] in neu}
-print("verschoben:", ", ".join(z.split("|")[1].strip() for z in neu) or "-")
-if uebersprungen:
-    print("uebersprungen (ID schon in TODO-done.md):", ", ".join(uebersprungen))
-if dry:
-    sys.exit(0)
-gruppen = re.findall(r"\*\*([A-Z])\*\*", "\n".join(dt).split("## Gruppen")[-1])
-rang = {g: i for i, g in enumerate(gruppen)}
-idx = [i for i, z in enumerate(dt) if row.match(z)]
-start = idx[0] if idx else next(i for i, z in enumerate(dt) if z.startswith("|--")) + 1
-ende = idx[-1] + 1 if idx else start
-if idx and idx != list(range(idx[0], idx[0] + len(idx))):
-    sys.exit("Tabelle in TODO-done.md nicht zusammenhaengend, Abbruch")
-def schl(z):
-    g, n, s = row.match(z).groups()
-    return (rang.get(g, len(rang)), -int(n), [-ord(c) for c in s])
-dt[start:ende] = sorted(dt[start:ende] + neu, key=schl)
-open(ziel, "w", encoding="utf-8").write("\n".join(dt) if dt[-1] == "" else "\n".join(dt) + "\n")
-open(pfad, "w", encoding="utf-8").write("\n".join(z for i, z in enumerate(zeilen) if i not in verschoben))
-PY
-```
-
-`$DATEI` ist der Pfad, `$MODUS` ist `--dry` oder leer.
+`python3 ~/.claude/skills/todo-archive/archive_todo.py <Datei> [--dry]`. Regex und Sortierschlüssel kommen aus `todo-init/todo_common.py`. Ausgabe: verschobene und übersprungene IDs.
 
 ## Rückmeldung
 
