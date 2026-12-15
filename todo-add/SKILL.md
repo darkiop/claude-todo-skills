@@ -50,4 +50,12 @@ Ist sonst alles klar, nur die Brainstorming-Frage stellen (sie entfällt nie). K
 
 ## 5. Rückmeldung
 
-Neue ID, Summary, Prio und Gruppe in einer Zeile nennen, dazu den Kurz-Hash des Commits und den Branch, auf dem er liegt. Lief gerade eine Umsetzung (`todo/*`): erwähnen, dass der Eintrag auf dem Ausgangsbranch liegt und der Umsetzungsbranch ihn erst nach einem Merge oder Rebase sieht. Ablauf-Hinweis: Umsetzung startet mit `/todo-start <ID>`.
+Neue ID, Summary, Prio und Gruppe in einer Zeile nennen, dazu den Kurz-Hash des Commits und den Branch, auf dem er liegt. Lief gerade eine Umsetzung (`todo/*`): erwähnen, dass der Eintrag auf dem Ausgangsbranch liegt und der Umsetzungsbranch ihn erst nach einem Merge oder Rebase sieht. Ablauf-Hinweis: Umsetzung startet mit `/todo-start <ID>` (entfällt, wenn der Dialog in Abschnitt 6 erscheint und angenommen wird).
+
+## 6. Direktstart anbieten
+
+Erst nach der Rückmeldung aus Abschnitt 5 (ein temporärer Worktree aus 4.0 ist dann schon entfernt).
+
+- **Kein Dialog**, nur Hinweis auf `/todo-start <ID>`, wenn der Eintrag nicht committet wurde (4.7 übersprungen) oder beim Start ein `todo/*`-Branch aktiv war (dann: „nach Abschluss der laufenden Umsetzung“). `todo-start` soll vom Ausgangsbranch aus starten, nicht mitten in einer Umsetzung.
+- Sonst `AskUserQuestion`: „Direkt mit `todo-start <ID>` starten?“ Optionen „Nein, nur eintragen“ und „Ja, mit todo-start starten“. Enthält die Description den Marker `Weg: Superpowers`: „Ja“ zuerst und mit „(Empfohlen)“, sonst „Nein“ zuerst.
+- **Ja:** Skill `todo-start` mit der neuen ID aufrufen (Weg-Wahl und Marker-Auswertung macht `todo-start`). **Nein:** enden.
