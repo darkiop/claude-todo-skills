@@ -71,7 +71,7 @@ Kein `EnterPlanMode`: Die Superpowers-Skills schreiben Entwurf und Plan als Date
 
 ### Beide Wege
 
-- **Plan-Grillen (Pflicht, vor jeder Umsetzung):** Ist der Plan geschrieben, aber noch nicht freigegeben, den Skill `mattpocock-skills:grilling` aufrufen und den Nutzer zum Plan befragen (Annahmen, Randfälle, Abgrenzung, Risiken, Prüfung, Rückfall). Nicht überspringen, auch nicht bei kleinen Einträgen oder wenn der Nutzer den Plan schon gelobt hat. Antworten in den Plan einarbeiten; ändert sich der Umfang spürbar, den geänderten Plan kurz zusammenfassen. Erst danach Freigabe einholen, Branch anlegen (Abschnitt 2) und umsetzen.
+- **Plan-Grillen (Pflicht, vor jeder Umsetzung):** Ist der Plan geschrieben, aber noch nicht freigegeben, den Skill `grill-dialog` aufrufen (Wrapper um `mattpocock-skills:grilling`, Runden als Auswahldialog) und den Nutzer zum Plan befragen (Annahmen, Randfälle, Abgrenzung, Risiken, Prüfung, Rückfall). Nicht überspringen, auch nicht bei kleinen Einträgen oder wenn der Nutzer den Plan schon gelobt hat. Antworten in den Plan einarbeiten; ändert sich der Umfang spürbar, den geänderten Plan kurz zusammenfassen. Erst danach Freigabe einholen, Branch anlegen (Abschnitt 2) und umsetzen.
 - Nur ändern, was der Eintrag verlangt. Weitere Funde als neuen TODO-Eintrag vorschlagen (nächste freie ID der Gruppe, siehe `todo-add`), nicht mitmachen.
 - Nichts als erledigt melden, was nicht geprüft ist.
 
