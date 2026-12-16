@@ -5,6 +5,8 @@ description: Startet die Umsetzung eines Eintrags aus TODO.md anhand der ID (z. 
 
 # todo start `<ID>`
 
+> **Ohne Claude Code (z. B. GitHub Copilot):** `AskUserQuestion` = Frage als nummerierte Optionen im Chat, Empfehlung zuerst, Antwort per Nummer oder Freitext; nie raten, bis geantwortet ist. Skill-Aufruf (`Skill`-Tool) = Skill-Datei lesen und seine Schritte inline ausführen. `Agent`/Subagent = inline arbeiten. `EnterPlanMode`/`ExitPlanMode` = Plan als Text ausgeben, Freigabe per Antwort abwarten, bis dahin nichts ändern. Hooks (z. B. Caveman-Hinweis) = Schritt manuell ausführen. Fehlt ein Plugin-Skill (`superpowers:*`, `mattpocock-skills:*`), ohne ihn weiterarbeiten: bei `todo-start` Weg A (normaler Plan als Text), bei `todo-add` ohne Brainstorming, bei `grill-dialog` die Fragen direkt im Chat stellen.
+
 Argumente: eine TODO-ID (`T-35`) und optional der Weg (`plan` oder `superpowers`). Ohne Argument: Skill `todo-list` ausführen (offene Einträge auflisten, Auswahl anbieten). `/todo-list` ist der Alias dafür, `/todo-list all` zeigt auch erledigte.
 
 ## 1. Eintrag laden

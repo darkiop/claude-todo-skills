@@ -5,6 +5,8 @@ description: Legt eine TODO.md im Projektstamm an, in fester Struktur (Status- u
 
 # todo init
 
+> **Ohne Claude Code (z. B. GitHub Copilot):** `AskUserQuestion` = Frage als nummerierte Optionen im Chat, Empfehlung zuerst, Antwort per Nummer oder Freitext; nie raten, bis geantwortet ist.
+
 Erzeugt eine `TODO.md` in genau dieser Struktur. Pflegeregeln stehen unten.
 
 ## Ablauf

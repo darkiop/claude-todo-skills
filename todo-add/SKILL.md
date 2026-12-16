@@ -5,6 +5,8 @@ description: Fügt einen neuen Eintrag in TODO.md ein, aus den übergebenen Info
 
 # todo add `<Beschreibung>`
 
+> **Ohne Claude Code (z. B. GitHub Copilot):** `AskUserQuestion` = Frage als nummerierte Optionen im Chat, Empfehlung zuerst, Antwort per Nummer oder Freitext; nie raten, bis geantwortet ist. Skill-Aufruf (`Skill`-Tool) = Skill-Datei lesen und seine Schritte inline ausführen. Fehlt ein Plugin-Skill (`superpowers:*`, `mattpocock-skills:*`), ohne ihn weiterarbeiten: bei `todo-start` Weg A (normaler Plan als Text), bei `todo-add` ohne Brainstorming, bei `grill-dialog` die Fragen direkt im Chat stellen.
+
 Argument: freier Text zum neuen Eintrag (Problem, Idee, Fundstelle). Gibt es noch keine `TODO.md`, zuerst `todo-init` anbieten.
 
 ## 1. Vorbereiten

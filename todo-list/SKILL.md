@@ -5,6 +5,8 @@ description: Listet die Einträge aus TODO.md auf (standardmäßig nur offene, m
 
 # todo list `[all]`
 
+> **Ohne Claude Code (z. B. GitHub Copilot):** `AskUserQuestion` = Frage als nummerierte Optionen im Chat, Empfehlung zuerst, Antwort per Nummer oder Freitext; nie raten, bis geantwortet ist.
+
 Gleiches Verhalten wie `/todo-start` ohne Argument. Argument `all`: auch erledigte Einträge anzeigen.
 
 ## Ablauf
