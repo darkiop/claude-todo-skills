@@ -5,6 +5,8 @@ description: Liest eine bestehende, anders aufgebaute TODO-Datei (Checkboxen, Li
 
 # todo convert `<Pfad>`
 
+> **Ohne Claude Code (z. B. GitHub Copilot):** `AskUserQuestion` = Frage als nummerierte Optionen im Chat, Empfehlung zuerst, Antwort per Nummer oder Freitext; nie raten, bis geantwortet ist.
+
 Argument: Pfad zur alten Datei (`TODO.md`, `docs/todo.txt` …). Ohne Argument: im Projektstamm nach `TODO*`, `TASKS*`, `ROADMAP*`, `BACKLOG*` suchen und per `AskUserQuestion` nachfragen.
 
 Zielformat ist das von `todo-init` (Vorlage dort). Die alte Datei bleibt unverändert, solange der Nutzer nichts anderes entscheidet.
