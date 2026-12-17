@@ -13,6 +13,7 @@ Sieben Skills, die eine `TODO.md` im Projektstamm anlegen, pflegen und Einträge
 | [`todo-sort`](todo-sort/README.md) | `/todo-sort [pfad] [strikt]` | Sortiert die Tabelle absteigend nach ID. |
 | [`todo-archive`](todo-archive/README.md) | `/todo-archive [pfad] [--dry]` | Verschiebt 🟢 Erledigte nach `TODO-done.md`. |
 | [`todo-start`](todo-start/README.md) | `/todo-start <ID> [plan\|superpowers]` | Setzt einen Eintrag um: Plan, eigener Branch, Merge nach Freigabe. |
+| `grill-dialog` | `/grill-dialog <Thema>` | Wrapper um `mattpocock-skills:grilling`: jede Fragerunde als Auswahldialog (`AskUserQuestion`), Empfehlung zuerst. `todo-start` nutzt ihn zum Plan-Grillen. |
 
 ## Dateiformat
 
