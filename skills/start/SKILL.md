@@ -1,13 +1,13 @@
 ---
-name: todo-start
-description: Startet die Umsetzung eines Eintrags aus TODO.md anhand der ID (z. B. T-35, A-06). Liest den Eintrag, wechselt in den Planmodus, plant (wählbar: normaler Planmodus oder Superpowers), setzt nach Freigabe in einem eigenen Branch um (todo/<ID>-<slug>), pflegt TODO.md und merged erst nach Freigabe zurück. Verwenden bei "todo start T-35", "setze A-06 um", "arbeite T-12 ab" oder /todo-start <ID> [plan|superpowers].
+name: start
+description: Startet die Umsetzung eines Eintrags aus TODO.md anhand der ID (z. B. T-35, A-06). Liest den Eintrag, wechselt in den Planmodus, plant (wählbar: normaler Planmodus oder Superpowers), setzt nach Freigabe in einem eigenen Branch um (todo/<ID>-<slug>), pflegt TODO.md und merged erst nach Freigabe zurück. Verwenden bei "todo start T-35", "setze A-06 um", "arbeite T-12 ab" oder /todo:start <ID> [plan|superpowers].
 ---
 
 # todo start `<ID>`
 
-> **Ohne Claude Code (z. B. GitHub Copilot):** `AskUserQuestion` = Frage als nummerierte Optionen im Chat, Empfehlung zuerst, Antwort per Nummer oder Freitext; nie raten, bis geantwortet ist. Skill-Aufruf (`Skill`-Tool) = Skill-Datei lesen und seine Schritte inline ausführen. `Agent`/Subagent = inline arbeiten. `EnterPlanMode`/`ExitPlanMode` = Plan als Text ausgeben, Freigabe per Antwort abwarten, bis dahin nichts ändern. Hooks (z. B. Caveman-Hinweis) = Schritt manuell ausführen. Fehlt ein Plugin-Skill (`superpowers:*`, `mattpocock-skills:*`), ohne ihn weiterarbeiten: bei `todo-start` Weg A (normaler Plan als Text), bei `todo-add` ohne Brainstorming, bei `todo-grill-dialog` die Fragen direkt im Chat stellen.
+> **Ohne Claude Code (z. B. GitHub Copilot):** `AskUserQuestion` = Frage als nummerierte Optionen im Chat, Empfehlung zuerst, Antwort per Nummer oder Freitext; nie raten, bis geantwortet ist. Skill-Aufruf (`Skill`-Tool) = Skill-Datei lesen und seine Schritte inline ausführen. `Agent`/Subagent = inline arbeiten. `EnterPlanMode`/`ExitPlanMode` = Plan als Text ausgeben, Freigabe per Antwort abwarten, bis dahin nichts ändern. Hooks (z. B. Caveman-Hinweis) = Schritt manuell ausführen. Fehlt ein Plugin-Skill (`superpowers:*`, `mattpocock-skills:*`), ohne ihn weiterarbeiten: bei `todo:start` Weg A (normaler Plan als Text), bei `todo:add` ohne Brainstorming, bei `todo:grill-dialog` die Fragen direkt im Chat stellen.
 
-Argumente: eine TODO-ID (`T-35`) und optional der Weg (`plan` oder `superpowers`). Ohne Argument: Skill `todo-list` ausführen (offene Einträge auflisten, Auswahl anbieten). `/todo-list` ist der Alias dafür, `/todo-list all` zeigt auch erledigte.
+Argumente: eine TODO-ID (`T-35`) und optional der Weg (`plan` oder `superpowers`). Ohne Argument: Skill `todo:list` ausführen (offene Einträge auflisten, Auswahl anbieten). `/todo:list` ist der Alias dafür, `/todo:list all` zeigt auch erledigte.
 
 ## 1. Eintrag laden
 
@@ -22,7 +22,7 @@ Jede Umsetzung läuft in einem **eigenen Branch**, nie direkt auf dem Ausgangsbr
 
 - **Ausgangsbranch** = der beim Start ausgecheckte Branch (`git branch --show-current`), nicht zwingend `main` oder `master`. Dorthin wird am Ende zurückgemergt. Detached HEAD: abbrechen und per `AskUserQuestion` nachfragen. Beginnt der aktuelle Branch mit `todo/` (eine Umsetzung läuft): nicht stillschweigend davon abzweigen, sondern mit `AskUserQuestion` fragen: „Abbrechen“ oder „Erst auf den Ausgangsbranch wechseln“ (`git config --get branch.<aktueller-branch>.todo-base`); gewechselt wird nur ohne uncommittete Änderungen.
 - **Branch-Name:** `todo/<ID>-<kurzer-slug>` aus der Summary (Kleinbuchstaben, ASCII, Bindestriche, höchstens 40 Zeichen), z. B. `todo/t-35-startseiten-hero`. Existiert er schon: per `AskUserQuestion` fragen (fortsetzen oder neuer Name).
-- **Zeitpunkt:** Der Branch entsteht erst **nach Planfreigabe** und vor der ersten Änderung (Planmodus und Brainstorming sind schreibfrei bzw. schreiben nur Entwurfsdateien). Mit `git switch -c todo/<ID>-<slug>`, danach den Ausgangsbranch festhalten: `git config branch.todo/<ID>-<slug>.todo-base <Ausgangsbranch>` (damit `todo-add` später neue Einträge dorthin committet), ohne Worktree, außer der Nutzer verlangt es.
+- **Zeitpunkt:** Der Branch entsteht erst **nach Planfreigabe** und vor der ersten Änderung (Planmodus und Brainstorming sind schreibfrei bzw. schreiben nur Entwurfsdateien). Mit `git switch -c todo/<ID>-<slug>`, danach den Ausgangsbranch festhalten: `git config branch.todo/<ID>-<slug>.todo-base <Ausgangsbranch>` (damit `todo:add` später neue Einträge dorthin committet), ohne Worktree, außer der Nutzer verlangt es.
 - **Saubere Basis:** Vor dem Anlegen `git status --short` prüfen. Uncommittete Änderungen vorhanden: dem Nutzer nennen und per `AskUserQuestion` fragen (mitnehmen, stashen oder abbrechen); nie stillschweigend mitcommitten oder verwerfen.
 - **Spec und Plan:** gehören zum TODO und werden **immer** committet, als erster Commit im Branch (`Add spec and plan for <ID>`, nur diese Dateien, gezielt `git add`). Sie entstehen vor dem Branch als untracked Dateien unter `docs/superpowers/specs/` und `docs/superpowers/plans/` und wandern beim `git switch -c` unverändert mit. Weg A schreibt den freigegebenen Plan ebenfalls dorthin (`docs/superpowers/plans/YYYY-MM-DD-<ID>-<slug>.md`), damit er im Branch liegt; eine Spec gibt es dort nicht. Ändern sich Spec oder Plan später (Abweichung bei der Umsetzung), die Datei nachziehen und mit dem passenden Commit einchecken. Der Abschlussbericht nennt die Pfade.
 - **Commit-Nachrichten:** immer mit dem Skill `caveman-commit` erzeugen (Conventional Commits, Betreff höchstens 50 Zeichen, Body nur wenn das Warum nicht offensichtlich ist), mit der TODO-ID im Betreff oder Scope (`fix(header): tighten spacing (T-35)`) und der Co-Author-Zeile aus dem Systemhinweis. Gilt für alle Commits dieses Skills (Spec und Plan, Status, Umsetzung, `Mark <ID> done`); Merge-Commit `Merge todo/<ID>-<slug>` bleibt wie er ist.
@@ -40,10 +40,10 @@ Vor jeder Umsetzung (vor dem ersten Schreiben, Branch-Anlegen und vor Subagenten
 
 ## 4. Weg wählen
 
-Argumente: `/todo-start <ID> [plan|superpowers]`. Reihenfolge der Entscheidung:
+Argumente: `/todo:start <ID> [plan|superpowers]`. Reihenfolge der Entscheidung:
 
 1. Weg als Argument übergeben: nehmen, nicht fragen.
-2. Description enthält den Marker `Weg: Superpowers` (von `todo-add` nach einem Brainstorming gesetzt): Weg B ohne Nachfrage nehmen und dem Nutzer in einer Zeile sagen. Das Brainstorming wurde bei der Anlage schon gemacht: in Weg B `superpowers:brainstorming` nicht wiederholen, sondern nur offene Punkte klären und danach aus der Description die Spec-Datei schreiben (siehe Weg B, Schritt 1a), dann weiter mit `superpowers:writing-plans`. Der Argument-Weg `plan` überstimmt den Marker.
+2. Description enthält den Marker `Weg: Superpowers` (von `todo:add` nach einem Brainstorming gesetzt): Weg B ohne Nachfrage nehmen und dem Nutzer in einer Zeile sagen. Das Brainstorming wurde bei der Anlage schon gemacht: in Weg B `superpowers:brainstorming` nicht wiederholen, sondern nur offene Punkte klären und danach aus der Description die Spec-Datei schreiben (siehe Weg B, Schritt 1a), dann weiter mit `superpowers:writing-plans`. Der Argument-Weg `plan` überstimmt den Marker.
 3. Sonst: **immer** mit `AskUserQuestion` fragen und nie selbst entscheiden, auch nicht bei offensichtlich kleinen Einträgen. Eine Frage mit den zwei Optionen unten; die empfohlene Option steht zuerst und trägt „(Empfohlen)“ im Label, die Begründung kurz aus dem Eintrag (Umfang, offene Fragen) in der Beschreibung. Erst nach der Antwort weitermachen (`EnterPlanMode` erst danach). Ist `plan` oder `superpowers` übergeben, nicht fragen:
 
 - **Normaler Planmodus:** Code lesen, Plan schreiben, Freigabe, umsetzen. Ohne Superpowers-Skills. Für kleine, klare Einträge.
@@ -73,8 +73,8 @@ Kein `EnterPlanMode`: Die Superpowers-Skills schreiben Entwurf und Plan als Date
 
 ### Beide Wege
 
-- **Plan-Grillen (Pflicht, vor jeder Umsetzung):** Ist der Plan geschrieben, aber noch nicht freigegeben, den Skill `todo-grill-dialog` aufrufen (Wrapper um `mattpocock-skills:grilling`, Runden als Auswahldialog) und den Nutzer zum Plan befragen (Annahmen, Randfälle, Abgrenzung, Risiken, Prüfung, Rückfall). Nicht überspringen, auch nicht bei kleinen Einträgen oder wenn der Nutzer den Plan schon gelobt hat. Antworten in den Plan einarbeiten; ändert sich der Umfang spürbar, den geänderten Plan kurz zusammenfassen. Erst danach Freigabe einholen, Branch anlegen (Abschnitt 2) und umsetzen.
-- Nur ändern, was der Eintrag verlangt. Weitere Funde als neuen TODO-Eintrag vorschlagen (nächste freie ID der Gruppe, siehe `todo-add`), nicht mitmachen.
+- **Plan-Grillen (Pflicht, vor jeder Umsetzung):** Ist der Plan geschrieben, aber noch nicht freigegeben, den Skill `todo:grill-dialog` aufrufen (Wrapper um `mattpocock-skills:grilling`, Runden als Auswahldialog) und den Nutzer zum Plan befragen (Annahmen, Randfälle, Abgrenzung, Risiken, Prüfung, Rückfall). Nicht überspringen, auch nicht bei kleinen Einträgen oder wenn der Nutzer den Plan schon gelobt hat. Antworten in den Plan einarbeiten; ändert sich der Umfang spürbar, den geänderten Plan kurz zusammenfassen. Erst danach Freigabe einholen, Branch anlegen (Abschnitt 2) und umsetzen.
+- Nur ändern, was der Eintrag verlangt. Weitere Funde als neuen TODO-Eintrag vorschlagen (nächste freie ID der Gruppe, siehe `todo:add`), nicht mitmachen.
 - Nichts als erledigt melden, was nicht geprüft ist.
 
 ## 6. Abschluss
@@ -84,14 +84,14 @@ Kein `EnterPlanMode`: Die Superpowers-Skills schreiben Entwurf und Plan als Date
    - Description: Ist-Zustand ersetzen durch das Umgesetzte (Dateipfade, Wirkung, Prüfergebnis, offene Reste), im Stil der bereits erledigten Einträge.
    - Status: 🟢 Erledigt, bei Resten 🟡 In Arbeit mit Nennung der Reste.
    - Commit: Kurz-Hash des Umsetzungs-Commits (`git log --format=%h`), bei mehreren kommagetrennt. Der Hash bleibt nur gültig, wenn nicht squashed oder rebased wird: deshalb unten `--no-ff`.
-   Die Zeile **zellweise** ändern (an `|` zerlegen, Zellen ersetzen, zusammensetzen), Description ohne `|` und ohne Hashes, Commit-Zelle nur Kurz-Hashes ohne Backticks. Danach `python3 ${CLAUDE_PLUGIN_ROOT}/skills/todo-init/check_todo.py <TODO-Datei>` ausführen und Fehler beheben, bevor committet wird. Beim Setzen von 🟡 In Arbeit gilt dasselbe.
+   Die Zeile **zellweise** ändern (an `|` zerlegen, Zellen ersetzen, zusammensetzen), Description ohne `|` und ohne Hashes, Commit-Zelle nur Kurz-Hashes ohne Backticks. Danach `python3 ${CLAUDE_PLUGIN_ROOT}/skills/init/check_todo.py <TODO-Datei>` ausführen und Fehler beheben, bevor committet wird. Beim Setzen von 🟡 In Arbeit gilt dasselbe.
    Diese Änderung als letzten Commit im Branch (`Mark <ID> done`).
 3. **Freigabe einholen** mit `AskUserQuestion`, bevor irgendetwas gemergt wird. Vorher kurz zeigen: Branch, Commit-Liste (`git log --oneline <Ausgangsbranch>..HEAD`), geänderte Dateien (`git diff --stat`), Prüfergebnis. Optionen: „Mergen nach `<Ausgangsbranch>`“, „Branch behalten, noch nicht mergen“, „Änderungen nötig“. Ohne Zustimmung bleibt alles im Branch.
 4. **Nach Freigabe mergen:** `git switch <Ausgangsbranch>`, dann `git merge --no-ff todo/<ID>-<slug>` (Merge-Commit `Merge todo/<ID>-<slug>`). Bei Konflikten nicht eigenmächtig lösen, sondern dem Nutzer zeigen. Danach `git status` prüfen.
 5. **Aufräumen (Dialog):** direkt nach erfolgreichem Merge (Schritt 4, `git status` sauber) mit `AskUserQuestion` (Multi-Select) fragen, was aufgeräumt wird. Optionen:
    - „Branch lokal löschen“ (Empfohlen): `git branch -d todo/<ID>-<slug>`, nie `-D`; schlägt es fehl, melden und stehen lassen.
    - „Worktree entfernen“: `git worktree remove`, nur anbieten, wenn `git worktree list` einen Worktree für den Branch zeigt; läuft vor dem Branch-Löschen.
-   - „Erledigte Einträge archivieren“: Skill `todo-archive` (`TODO.md` nach `TODO-done.md`). Ändert beide Dateien im Ausgangsbranch, ohne Commit (Regel: nie auf dem Ausgangsbranch committen); im Bericht nennen.
+   - „Erledigte Einträge archivieren“: Skill `todo:archive` (`TODO.md` nach `TODO-done.md`). Ändert beide Dateien im Ausgangsbranch, ohne Commit (Regel: nie auf dem Ausgangsbranch committen); im Bericht nennen.
    - „Nichts aufräumen“: schließt die übrigen aus. Ohne Zustimmung bleibt alles stehen.
    Reihenfolge der Ausführung: Worktree, Branch, Archiv. Nie pushen, außer der Nutzer verlangt es.
 6. **Kurzbericht:** was geändert, wie geprüft, Branch und Merge-Stand, was aufgeräumt wurde (bei Archivierung: uncommittete Änderungen in `TODO.md` und `TODO-done.md`), was offen.

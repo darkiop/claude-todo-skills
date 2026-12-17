@@ -1,8 +1,8 @@
-# todo-convert
+# todo:convert
 
-Wandelt eine anders aufgebaute TODO-Datei (Checkboxen, Listen, Überschriften, fremde Tabellen) in das Format von [`todo-init`](../todo-init/README.md) um.
+Wandelt eine anders aufgebaute TODO-Datei (Checkboxen, Listen, Überschriften, fremde Tabellen) in das Format von [`todo:init`](../init/README.md) um.
 
-**Aufruf:** `/todo-convert <pfad>` · Auslöser: „todo convert“, „alte TODO.md umwandeln“
+**Aufruf:** `/todo:convert <pfad>` · Auslöser: „todo convert“, „alte TODO.md umwandeln“
 
 Ohne Pfad sucht der Skill im Projektstamm nach `TODO*`, `TASKS*`, `ROADMAP*`, `BACKLOG*` und fragt nach.
 

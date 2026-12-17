@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Sortiert die TODO-Tabelle absteigend nach ID.
 
-Aufruf: python3 ${CLAUDE_PLUGIN_ROOT}/skills/todo-sort/sort_todo.py [TODO.md] [strikt]
+Aufruf: python3 ${CLAUDE_PLUGIN_ROOT}/skills/sort/sort_todo.py [TODO.md] [strikt]
 """
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "todo-init"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "init"))
 from todo_common import ROW_RE, gruppen_rang, sortschluessel, tabellenzeilen  # noqa: E402
 
 args = [a for a in sys.argv[1:] if a != "strikt"]

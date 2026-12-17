@@ -1,6 +1,6 @@
 ---
-name: todo-convert
-description: Liest eine bestehende, anders aufgebaute TODO-Datei (Checkboxen, Listen, Überschriften, andere Tabellen) und konvertiert sie in das Format von todo-init (Tabelle ID/Summary/Description/Prio/Commit/Status mit Legenden und Gruppen). Verwenden bei "todo convert", "alte TODO.md umwandeln", "TODO-Liste ins neue Format" oder /todo-convert <Pfad>.
+name: convert
+description: Liest eine bestehende, anders aufgebaute TODO-Datei (Checkboxen, Listen, Überschriften, andere Tabellen) und konvertiert sie in das Format von todo:init (Tabelle ID/Summary/Description/Prio/Commit/Status mit Legenden und Gruppen). Verwenden bei "todo convert", "alte TODO.md umwandeln", "TODO-Liste ins neue Format" oder /todo:convert <Pfad>.
 ---
 
 # todo convert `<Pfad>`
@@ -9,7 +9,7 @@ description: Liest eine bestehende, anders aufgebaute TODO-Datei (Checkboxen, Li
 
 Argument: Pfad zur alten Datei (`TODO.md`, `docs/todo.txt` …). Ohne Argument: im Projektstamm nach `TODO*`, `TASKS*`, `ROADMAP*`, `BACKLOG*` suchen und per `AskUserQuestion` nachfragen.
 
-Zielformat ist das von `todo-init` (Vorlage dort). Die alte Datei bleibt unverändert, solange der Nutzer nichts anderes entscheidet.
+Zielformat ist das von `todo:init` (Vorlage dort). Die alte Datei bleibt unverändert, solange der Nutzer nichts anderes entscheidet.
 
 ## 1. Quelle lesen
 
@@ -50,7 +50,7 @@ Ist alles eindeutig, ohne Fragen weitermachen.
 ## 4. Schreiben
 
 1. IDs vergeben: Gruppenbuchstabe plus laufende Nummer, zweistellig (`T-01`), je Gruppe aufsteigend in Quellreihenfolge. Nummern nie doppelt.
-2. Datei nach Vorlage von `todo-init` schreiben: Titel, Status- und Prio-Legende, Tabelle mit den Spalten `ID | Summary | Description | Prio | Commit | Status`, Abschnitt `## Gruppen`.
+2. Datei nach Vorlage von `todo:init` schreiben: Titel, Status- und Prio-Legende, Tabelle mit den Spalten `ID | Summary | Description | Prio | Commit | Status`, Abschnitt `## Gruppen`.
 3. Eine Tabellenzeile je Eintrag. Kein `|` und keine Zeilenumbrüche in Zellen (`|` ersetzen, Umbrüche durch Leerzeichen oder „; “). Unterpunkte zu einem Satzfluss in der Description verbinden.
 4. Ersetzt der Nutzer die Quelle: erst Sicherung `<Name>.old.md` anlegen, dann überschreiben. Nie ohne Sicherung überschreiben.
 5. Nicht committen.
@@ -58,7 +58,7 @@ Ist alles eindeutig, ohne Fragen weitermachen.
 ## 5. Prüfen und berichten
 
 1. Zählen: Anzahl Einträge in der Quelle gegen Zeilen im Ziel. Abweichungen nennen (zusammengelegte, verworfene, nicht erkannte Einträge).
-2. `python3 ${CLAUDE_PLUGIN_ROOT}/skills/todo-init/check_todo.py <Zieldatei>` ausführen; Fehler beheben. Stichprobe: Tabelle hat überall 6 Spalten, keine doppelten IDs, Status- und Prio-Werte stammen aus den Legenden.
+2. `python3 ${CLAUDE_PLUGIN_ROOT}/skills/init/check_todo.py <Zieldatei>` ausführen; Fehler beheben. Stichprobe: Tabelle hat überall 6 Spalten, keine doppelten IDs, Status- und Prio-Werte stammen aus den Legenden.
 3. Kurzbericht: Zieldatei, Anzahl Einträge je Status, Gruppen mit Buchstaben, Annahmen (Standard-Prio, geratene Zuordnungen), Unklares zur manuellen Durchsicht.
 
 ## Regeln

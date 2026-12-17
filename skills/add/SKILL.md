@@ -1,13 +1,13 @@
 ---
-name: todo-add
-description: Fügt einen neuen Eintrag in TODO.md ein, aus den übergebenen Informationen plus kurzer Fragerunde (Gruppe, Prio, fehlende Details). Verwenden bei "todo add", "neues TODO", "trag ein, dass …", "füge ein TODO hinzu" oder /todo-add <Beschreibung>.
+name: add
+description: Fügt einen neuen Eintrag in TODO.md ein, aus den übergebenen Informationen plus kurzer Fragerunde (Gruppe, Prio, fehlende Details). Verwenden bei "todo add", "neues TODO", "trag ein, dass …", "füge ein TODO hinzu" oder /todo:add <Beschreibung>.
 ---
 
 # todo add `<Beschreibung>`
 
-> **Ohne Claude Code (z. B. GitHub Copilot):** `AskUserQuestion` = Frage als nummerierte Optionen im Chat, Empfehlung zuerst, Antwort per Nummer oder Freitext; nie raten, bis geantwortet ist. Skill-Aufruf (`Skill`-Tool) = Skill-Datei lesen und seine Schritte inline ausführen. Fehlt ein Plugin-Skill (`superpowers:*`, `mattpocock-skills:*`), ohne ihn weiterarbeiten: bei `todo-start` Weg A (normaler Plan als Text), bei `todo-add` ohne Brainstorming, bei `todo-grill-dialog` die Fragen direkt im Chat stellen.
+> **Ohne Claude Code (z. B. GitHub Copilot):** `AskUserQuestion` = Frage als nummerierte Optionen im Chat, Empfehlung zuerst, Antwort per Nummer oder Freitext; nie raten, bis geantwortet ist. Skill-Aufruf (`Skill`-Tool) = Skill-Datei lesen und seine Schritte inline ausführen. Fehlt ein Plugin-Skill (`superpowers:*`, `mattpocock-skills:*`), ohne ihn weiterarbeiten: bei `todo:start` Weg A (normaler Plan als Text), bei `todo:add` ohne Brainstorming, bei `todo:grill-dialog` die Fragen direkt im Chat stellen.
 
-Argument: freier Text zum neuen Eintrag (Problem, Idee, Fundstelle). Gibt es noch keine `TODO.md`, zuerst `todo-init` anbieten.
+Argument: freier Text zum neuen Eintrag (Problem, Idee, Fundstelle). Gibt es noch keine `TODO.md`, zuerst `todo:init` anbieten.
 
 ## 1. Vorbereiten
 
@@ -31,36 +31,36 @@ Ist sonst alles klar, nur die Brainstorming-Frage stellen (sie entfällt nie). K
 
 1. Skill `superpowers:brainstorming` aufrufen, Thema: der neue Eintrag (übergebener Text, Entwürfe, Fundstellen). Zweck ist nur, den Eintrag zu schärfen, nicht ihn umzusetzen.
 2. Ergebnis (Ziel, gewählter Ansatz, Abgrenzung, offene Punkte) in Summary und Description übernehmen. Keine Entwurfs- oder Plandateien anlegen und nicht in die Umsetzung übergehen; falls der Skill das vorschlägt, ablehnen und zurück zum Eintragen.
-3. Am Ende der Description den Marker `Weg: Superpowers (Brainstorming erfolgt).` anhängen. `todo-start` erkennt ihn und geht ohne Nachfrage den Superpowers-Weg. Die Brainstorming-Ergebnisse stehen in der Description, damit sie dort wieder aufgegriffen werden können.
+3. Am Ende der Description den Marker `Weg: Superpowers (Brainstorming erfolgt).` anhängen. `todo:start` erkennt ihn und geht ohne Nachfrage den Superpowers-Weg. Die Brainstorming-Ergebnisse stehen in der Description, damit sie dort wieder aufgegriffen werden können.
 4. Danach direkt eintragen, ohne weitere Fragerunde.
 
 ## 4. Eintragen
 
 0. **Zielbranch und Arbeitsbaum bestimmen** (bevor etwas geschrieben wird). Der Eintrag gehört auf den **Ausgangsbranch**, nie auf einen `todo/*`-Umsetzungsbranch:
    - Aktueller Branch (`git branch --show-current`) beginnt nicht mit `todo/`: er ist der Ausgangsbranch. Arbeitsbaum = das Projektverzeichnis, wie bisher.
-   - Aktueller Branch beginnt mit `todo/` (eine Umsetzung läuft): Ausgangsbranch aus `git config --get branch.<aktueller-branch>.todo-base` lesen (setzt `todo-start` beim Anlegen). Fehlt der Wert: mit `AskUserQuestion` fragen, welcher lokale Nicht-`todo/*`-Branch es ist; als Empfehlung den nehmen, der den aktuellen Branch als Vorfahren hat und am wenigsten Commits davor liegt (`git rev-list --count <b>..HEAD`). Arbeitsbaum dann: ist der Ausgangsbranch in einem anderen Worktree ausgecheckt (`git worktree list`), dieses Verzeichnis, sonst ein temporärer Worktree `git worktree add <scratchpad>/todo-add-<ID> <Ausgangsbranch>`. Der laufende Umsetzungsbranch und sein Arbeitsverzeichnis bleiben unberührt (kein Checkout, kein Stash).
+   - Aktueller Branch beginnt mit `todo/` (eine Umsetzung läuft): Ausgangsbranch aus `git config --get branch.<aktueller-branch>.todo-base` lesen (setzt `todo:start` beim Anlegen). Fehlt der Wert: mit `AskUserQuestion` fragen, welcher lokale Nicht-`todo/*`-Branch es ist; als Empfehlung den nehmen, der den aktuellen Branch als Vorfahren hat und am wenigsten Commits davor liegt (`git rev-list --count <b>..HEAD`). Arbeitsbaum dann: ist der Ausgangsbranch in einem anderen Worktree ausgecheckt (`git worktree list`), dieses Verzeichnis, sonst ein temporärer Worktree `git worktree add <scratchpad>/todo-add-<ID> <Ausgangsbranch>`. Der laufende Umsetzungsbranch und sein Arbeitsverzeichnis bleiben unberührt (kein Checkout, kein Stash).
    - Detached HEAD: per `AskUserQuestion` nachfragen.
    Alle folgenden Schritte (ID bestimmen, Datei ändern, Prüfen, Committen) laufen im Arbeitsbaum. Die Datei dort ist die maßgebliche `TODO.md`.
 
-1. ID: Gruppenbuchstabe plus nächste freie Nummer der Gruppe, zweistellig (`T-36`). Nie eine vorhandene oder frühere Nummer verwenden. Wegen paralleler Sitzungen und Branches die höchste Nummer aus **allen** Branches bestimmen: `git grep -ohE '^\| <Buchstabe>-[0-9]+' $(git for-each-ref --format='%(refname)' refs/heads) -- <TODO-Datei>` und das Maximum plus 1 nehmen (nicht nur die Datei im Arbeitsverzeichnis). Auch `TODO-done.md` im selben Verzeichnis einbeziehen (Pfadliste `-- <TODO-Datei> <TODO-done-Datei>`): `todo-archive` verschiebt erledigte Einträge dorthin, ihre IDs dürfen nicht neu vergeben werden.
+1. ID: Gruppenbuchstabe plus nächste freie Nummer der Gruppe, zweistellig (`T-36`). Nie eine vorhandene oder frühere Nummer verwenden. Wegen paralleler Sitzungen und Branches die höchste Nummer aus **allen** Branches bestimmen: `git grep -ohE '^\| <Buchstabe>-[0-9]+' $(git for-each-ref --format='%(refname)' refs/heads) -- <TODO-Datei>` und das Maximum plus 1 nehmen (nicht nur die Datei im Arbeitsverzeichnis). Auch `TODO-done.md` im selben Verzeichnis einbeziehen (Pfadliste `-- <TODO-Datei> <TODO-done-Datei>`): `todo:archive` verschiebt erledigte Einträge dorthin, ihre IDs dürfen nicht neu vergeben werden.
 2. Neue Gruppe: Buchstabe und Name unter `## Gruppen` ergänzen.
 3. Zeile im Format der Tabelle: `| ID | Summary | Description | Prio | Commit | Status |`. Commit leer, Status standardmäßig `🔵 Offen`. Summary ein kurzer Titel, Description sachlich im Stil der vorhandenen Einträge. Kein `|` (auch nicht in Backticks oder Pfad-Alternativen wie `specs|plans`, stattdessen „und“ oder `/`) und keine Zeilenumbrüche in Zellen. Keine Commit-Hashes in die Description.
-4. Position: ist die Tabelle nach Gruppen sortiert (Ergebnis von `todo-sort`, Standard), den Eintrag an den **Anfang seines Gruppenblocks** setzen (Nummern absteigend). Sonst oben, direkt unter der Kopfzeile (neueste zuerst), sofern die Datei nicht erkennbar anders sortiert ist.
+4. Position: ist die Tabelle nach Gruppen sortiert (Ergebnis von `todo:sort`, Standard), den Eintrag an den **Anfang seines Gruppenblocks** setzen (Nummern absteigend). Sonst oben, direkt unter der Kopfzeile (neueste zuerst), sofern die Datei nicht erkennbar anders sortiert ist.
 5. Struktur der Datei sonst unverändert lassen.
-6. **Prüfen:** `python3 ${CLAUDE_PLUGIN_ROOT}/skills/todo-init/check_todo.py <TODO-Datei>` ausführen; bei Fehler beheben, erst dann committen.
+6. **Prüfen:** `python3 ${CLAUDE_PLUGIN_ROOT}/skills/init/check_todo.py <TODO-Datei>` ausführen; bei Fehler beheben, erst dann committen.
 7. **Committen:** Nur die TODO-Datei, nichts anderes. Ist das Verzeichnis kein Git-Repo oder die Datei ignoriert, überspringen und das melden. Auf dem **Ausgangsbranch** (im Arbeitsbaum aus Schritt 0), nie auf einem `todo/*`-Branch. Danach einen temporär angelegten Worktree wieder entfernen (`git worktree remove`). Gezielt `git add -- <TODO-Datei>` und `git commit -m "<Nachricht>" -- <TODO-Datei>`, damit andere gestagte oder geänderte Dateien nicht mitgehen. Hatte die Datei vor dem Eintragen schon fremde uncommittete Änderungen (`git diff -- <Datei>` vorher prüfen), vorher per `AskUserQuestion` nachfragen, ob sie mitcommittet werden sollen. Nachricht mit dem Skill `caveman-commit` erzeugen (Conventional Commits, Betreff höchstens 50 Zeichen), z. B. `docs(todo): add T-36 header spacing`, mit der Co-Author-Zeile aus dem Systemhinweis. Nicht pushen.
 
 ## 5. Rückmeldung
 
-Neue ID, Summary, Prio und Gruppe in einer Zeile nennen, dazu den Kurz-Hash des Commits und den Branch, auf dem er liegt. Lief gerade eine Umsetzung (`todo/*`): erwähnen, dass der Eintrag auf dem Ausgangsbranch liegt und der Umsetzungsbranch ihn erst nach einem Merge oder Rebase sieht. Ablauf-Hinweis: Umsetzung startet mit `/todo-start <ID>` (entfällt, wenn der Dialog in Abschnitt 6 erscheint und angenommen wird).
+Neue ID, Summary, Prio und Gruppe in einer Zeile nennen, dazu den Kurz-Hash des Commits und den Branch, auf dem er liegt. Lief gerade eine Umsetzung (`todo/*`): erwähnen, dass der Eintrag auf dem Ausgangsbranch liegt und der Umsetzungsbranch ihn erst nach einem Merge oder Rebase sieht. Ablauf-Hinweis: Umsetzung startet mit `/todo:start <ID>` (entfällt, wenn der Dialog in Abschnitt 6 erscheint und angenommen wird).
 
 ## 6. Direktstart anbieten
 
 Erst nach der Rückmeldung aus Abschnitt 5 (ein temporärer Worktree aus 4.0 ist dann schon entfernt).
 
-- **Kein Dialog**, nur Hinweis auf `/todo-start <ID>`, wenn der Eintrag nicht committet wurde (4.7 übersprungen) oder beim Start ein `todo/*`-Branch aktiv war (dann: „nach Abschluss der laufenden Umsetzung“). `todo-start` soll vom Ausgangsbranch aus starten, nicht mitten in einer Umsetzung.
-- Sonst `AskUserQuestion`: „Direkt mit `todo-start <ID>` starten?“ Optionen „Nein, nur eintragen“ und „Ja, mit todo-start starten“. Enthält die Description den Marker `Weg: Superpowers`: „Ja“ zuerst und mit „(Empfohlen)“, sonst „Nein“ zuerst.
-- **Ja:** Skill `todo-start` mit der neuen ID aufrufen (Weg-Wahl und Marker-Auswertung macht `todo-start`). **Nein:** enden.
+- **Kein Dialog**, nur Hinweis auf `/todo:start <ID>`, wenn der Eintrag nicht committet wurde (4.7 übersprungen) oder beim Start ein `todo/*`-Branch aktiv war (dann: „nach Abschluss der laufenden Umsetzung“). `todo:start` soll vom Ausgangsbranch aus starten, nicht mitten in einer Umsetzung.
+- Sonst `AskUserQuestion`: „Direkt mit `todo:start <ID>` starten?“ Optionen „Nein, nur eintragen“ und „Ja, mit todo:start starten“. Enthält die Description den Marker `Weg: Superpowers`: „Ja“ zuerst und mit „(Empfohlen)“, sonst „Nein“ zuerst.
+- **Ja:** Skill `todo:start` mit der neuen ID aufrufen (Weg-Wahl und Marker-Auswertung macht `todo:start`). **Nein:** enden.
 
 ## Regeln
 

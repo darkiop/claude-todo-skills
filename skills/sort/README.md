@@ -1,8 +1,8 @@
-# todo-sort
+# todo:sort
 
 Sortiert die Tabelle in `TODO.md` absteigend nach ID, ohne Inhalt zu ändern.
 
-**Aufruf:** `/todo-sort [pfad] [strikt]` · Auslöser: „todo sort“, „TODO.md sortieren“
+**Aufruf:** `/todo:sort [pfad] [strikt]` · Auslöser: „todo sort“, „TODO.md sortieren“
 
 ## Modi
 
@@ -16,10 +16,10 @@ Nummern werden numerisch verglichen (`T-10` vor `T-9`), Suffixe wie `P-15b` sort
 ## Skript
 
 ```bash
-python3 ${CLAUDE_PLUGIN_ROOT}/skills/todo-sort/sort_todo.py <Datei> [strikt]
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/sort/sort_todo.py <Datei> [strikt]
 ```
 
-Fasst nur Tabellenzeilen an (Text byte-genau), bricht bei nicht zusammenhängender Tabelle ab, meldet doppelte IDs (ändert sie nicht). Regex und Sortierschlüssel kommen aus [`todo-init/todo_common.py`](../todo-init/todo_common.py).
+Fasst nur Tabellenzeilen an (Text byte-genau), bricht bei nicht zusammenhängender Tabelle ab, meldet doppelte IDs (ändert sie nicht). Regex und Sortierschlüssel kommen aus [`init/todo_common.py`](../init/todo_common.py).
 
 ## Ablauf
 

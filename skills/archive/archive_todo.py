@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Verschiebt Eintraege mit Status Erledigt aus TODO.md nach TODO-done.md.
 
-Aufruf: python3 ${CLAUDE_PLUGIN_ROOT}/skills/todo-archive/archive_todo.py [TODO.md] [--dry]
+Aufruf: python3 ${CLAUDE_PLUGIN_ROOT}/skills/archive/archive_todo.py [TODO.md] [--dry]
 """
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "todo-init"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "init"))
 from todo_common import ROW_RE, gruppen_rang, sortschluessel, tabellenzeilen, zellen  # noqa: E402
 
 dry = "--dry" in sys.argv[1:]

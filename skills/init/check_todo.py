@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Prueft eine TODO-Datei im Format von todo-init. Exit 1 bei Fehlern.
+"""Prueft eine TODO-Datei im Format von todo:init. Exit 1 bei Fehlern.
 
-Aufruf: python3 ${CLAUDE_PLUGIN_ROOT}/skills/todo-init/check_todo.py [TODO.md ...]
+Aufruf: python3 ${CLAUDE_PLUGIN_ROOT}/skills/init/check_todo.py [TODO.md ...]
 """
 import os
 import re
