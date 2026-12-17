@@ -1,11 +1,11 @@
 ---
-name: grill-dialog
-description: Wie mattpocock-skills:grilling, aber jede Fragerunde erscheint als Auswahldialog (AskUserQuestion) mit Empfehlung zuerst statt als Freitext. Verwenden bei "grill mich per Dialog", "grill-dialog", "befrage mich mit Auswahldialog" oder /grill-dialog <Thema>.
+name: todo-grill-dialog
+description: Wie mattpocock-skills:grilling, aber jede Fragerunde erscheint als Auswahldialog (AskUserQuestion) mit Empfehlung zuerst statt als Freitext. Verwenden bei "grill mich per Dialog", "todo-grill-dialog", "befrage mich mit Auswahldialog" oder /todo-grill-dialog <Thema>.
 ---
 
-# grill-dialog `<Thema>`
+# todo-grill-dialog `<Thema>`
 
-> **Ohne Claude Code (z. B. GitHub Copilot):** `AskUserQuestion` = Frage als nummerierte Optionen im Chat, Empfehlung zuerst, Antwort per Nummer oder Freitext; nie raten, bis geantwortet ist. Skill-Aufruf (`Skill`-Tool) = Skill-Datei lesen und seine Schritte inline ausführen. `Agent`/Subagent = inline arbeiten. Fehlt ein Plugin-Skill (`superpowers:*`, `mattpocock-skills:*`), ohne ihn weiterarbeiten: bei `todo-start` Weg A (normaler Plan als Text), bei `todo-add` ohne Brainstorming, bei `grill-dialog` die Fragen direkt im Chat stellen.
+> **Ohne Claude Code (z. B. GitHub Copilot):** `AskUserQuestion` = Frage als nummerierte Optionen im Chat, Empfehlung zuerst, Antwort per Nummer oder Freitext; nie raten, bis geantwortet ist. Skill-Aufruf (`Skill`-Tool) = Skill-Datei lesen und seine Schritte inline ausführen. `Agent`/Subagent = inline arbeiten. Fehlt ein Plugin-Skill (`superpowers:*`, `mattpocock-skills:*`), ohne ihn weiterarbeiten: bei `todo-start` Weg A (normaler Plan als Text), bei `todo-add` ohne Brainstorming, bei `todo-grill-dialog` die Fragen direkt im Chat stellen.
 
 Dünner Wrapper um `mattpocock-skills:grilling`. Das Plugin bleibt unverändert; dieser Skill ändert nur, wie eine Runde gestellt und beantwortet wird.
 

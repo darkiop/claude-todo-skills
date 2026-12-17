@@ -13,7 +13,7 @@ Sieben Skills, die eine `TODO.md` im Projektstamm anlegen, pflegen und Einträge
 | [`todo-sort`](todo-sort/README.md) | `/todo-sort [pfad] [strikt]` | Sortiert die Tabelle absteigend nach ID. |
 | [`todo-archive`](todo-archive/README.md) | `/todo-archive [pfad] [--dry]` | Verschiebt 🟢 Erledigte nach `TODO-done.md`. |
 | [`todo-start`](todo-start/README.md) | `/todo-start <ID> [plan\|superpowers]` | Setzt einen Eintrag um: Plan, eigener Branch, Merge nach Freigabe. |
-| `grill-dialog` | `/grill-dialog <Thema>` | Wrapper um `mattpocock-skills:grilling`: jede Fragerunde als Auswahldialog (`AskUserQuestion`), Empfehlung zuerst. `todo-start` nutzt ihn zum Plan-Grillen. |
+| `todo-grill-dialog` | `/todo-grill-dialog <Thema>` | Wrapper um `mattpocock-skills:grilling`: jede Fragerunde als Auswahldialog (`AskUserQuestion`), Empfehlung zuerst. `todo-start` nutzt ihn zum Plan-Grillen. |
 
 ## Dateiformat
 
@@ -46,7 +46,7 @@ todo-init ──► todo-add ──► todo-list ──► todo-start ──► 
 `todo-convert` ersetzt `todo-init`, wenn schon eine andere TODO-Liste existiert. `todo-sort` hält die Tabelle zwischendurch geordnet.
 
 - `todo-add` committet nur `TODO.md`, immer auf dem Ausgangsbranch, und bietet danach den Direktstart an.
-- `todo-start` arbeitet in `todo/<ID>-<slug>`, plant vorher (normaler Planmodus oder Superpowers), grillt den Plan per `grill-dialog`, führt `TODO.md` nach und merged nur nach Freigabe (`--no-ff`). Danach Aufräum-Dialog, der `todo-archive` anbietet.
+- `todo-start` arbeitet in `todo/<ID>-<slug>`, plant vorher (normaler Planmodus oder Superpowers), grillt den Plan per `todo-grill-dialog`, führt `TODO.md` nach und merged nur nach Freigabe (`--no-ff`). Danach Aufräum-Dialog, der `todo-archive` anbietet.
 
 ## Flow-Diagramm
 
@@ -70,7 +70,7 @@ flowchart TD
         S["Eintrag laden<br/>Status + Projektregeln prüfen"] --> W{"Weg?"}
         W -->|"A: plan"| PA["EnterPlanMode<br/>Plan schreiben"]
         W -->|"B: superpowers"| PB["Brainstorming<br/>writing-plans"]
-        PA --> G["Plan grillen<br/>grill-dialog"]
+        PA --> G["Plan grillen<br/>todo-grill-dialog"]
         PB --> G
         G --> F{"Plan frei?"}
         F -->|"nein"| W
@@ -101,7 +101,7 @@ oder aus einer Rückfrage; Argument vor Marker vor Rückfrage.
 | Brainstorming (`superpowers:brainstorming`) | nur bei „Ja“, ohne Dateien, Ergebnis in die Description | nein | ja, schreibt die Spec nach `docs/superpowers/specs/` | nur offene Punkte klären |
 | Spec-Datei | nein | nein | ja (vom Brainstorming) | ja, aus der Description geschrieben und freigegeben |
 | Plan | nein | Plan im Planmodus (`EnterPlanMode`), danach als Datei nach `docs/superpowers/plans/` | `superpowers:writing-plans`, Datei nach `docs/superpowers/plans/` | wie B |
-| Plan grillen (`grill-dialog`) | nein | ja, vor `ExitPlanMode` | ja, nach dem Plan | wie B |
+| Plan grillen (`todo-grill-dialog`) | nein | ja, vor `ExitPlanMode` | ja, nach dem Plan | wie B |
 | Freigabe | nein | `ExitPlanMode` | Freigabe des Plans | wie B |
 | Branch `todo/<ID>-<slug>` | nein | nach Freigabe, vor der ersten Änderung | wie A | wie A |
 | Commits | ja: nur `TODO.md`, auf dem Ausgangsbranch (nie auf `todo/*`; bei laufender Umsetzung über Worktree) | im Branch: zuerst Plan-Datei, dann Umsetzung in Schritten | im Branch: zuerst Spec und Plan, dann Umsetzung in Schritten | wie B |

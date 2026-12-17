@@ -5,7 +5,7 @@ description: Startet die Umsetzung eines Eintrags aus TODO.md anhand der ID (z. 
 
 # todo start `<ID>`
 
-> **Ohne Claude Code (z. B. GitHub Copilot):** `AskUserQuestion` = Frage als nummerierte Optionen im Chat, Empfehlung zuerst, Antwort per Nummer oder Freitext; nie raten, bis geantwortet ist. Skill-Aufruf (`Skill`-Tool) = Skill-Datei lesen und seine Schritte inline ausführen. `Agent`/Subagent = inline arbeiten. `EnterPlanMode`/`ExitPlanMode` = Plan als Text ausgeben, Freigabe per Antwort abwarten, bis dahin nichts ändern. Hooks (z. B. Caveman-Hinweis) = Schritt manuell ausführen. Fehlt ein Plugin-Skill (`superpowers:*`, `mattpocock-skills:*`), ohne ihn weiterarbeiten: bei `todo-start` Weg A (normaler Plan als Text), bei `todo-add` ohne Brainstorming, bei `grill-dialog` die Fragen direkt im Chat stellen.
+> **Ohne Claude Code (z. B. GitHub Copilot):** `AskUserQuestion` = Frage als nummerierte Optionen im Chat, Empfehlung zuerst, Antwort per Nummer oder Freitext; nie raten, bis geantwortet ist. Skill-Aufruf (`Skill`-Tool) = Skill-Datei lesen und seine Schritte inline ausführen. `Agent`/Subagent = inline arbeiten. `EnterPlanMode`/`ExitPlanMode` = Plan als Text ausgeben, Freigabe per Antwort abwarten, bis dahin nichts ändern. Hooks (z. B. Caveman-Hinweis) = Schritt manuell ausführen. Fehlt ein Plugin-Skill (`superpowers:*`, `mattpocock-skills:*`), ohne ihn weiterarbeiten: bei `todo-start` Weg A (normaler Plan als Text), bei `todo-add` ohne Brainstorming, bei `todo-grill-dialog` die Fragen direkt im Chat stellen.
 
 Argumente: eine TODO-ID (`T-35`) und optional der Weg (`plan` oder `superpowers`). Ohne Argument: Skill `todo-list` ausführen (offene Einträge auflisten, Auswahl anbieten). `/todo-list` ist der Alias dafür, `/todo-list all` zeigt auch erledigte.
 
@@ -73,7 +73,7 @@ Kein `EnterPlanMode`: Die Superpowers-Skills schreiben Entwurf und Plan als Date
 
 ### Beide Wege
 
-- **Plan-Grillen (Pflicht, vor jeder Umsetzung):** Ist der Plan geschrieben, aber noch nicht freigegeben, den Skill `grill-dialog` aufrufen (Wrapper um `mattpocock-skills:grilling`, Runden als Auswahldialog) und den Nutzer zum Plan befragen (Annahmen, Randfälle, Abgrenzung, Risiken, Prüfung, Rückfall). Nicht überspringen, auch nicht bei kleinen Einträgen oder wenn der Nutzer den Plan schon gelobt hat. Antworten in den Plan einarbeiten; ändert sich der Umfang spürbar, den geänderten Plan kurz zusammenfassen. Erst danach Freigabe einholen, Branch anlegen (Abschnitt 2) und umsetzen.
+- **Plan-Grillen (Pflicht, vor jeder Umsetzung):** Ist der Plan geschrieben, aber noch nicht freigegeben, den Skill `todo-grill-dialog` aufrufen (Wrapper um `mattpocock-skills:grilling`, Runden als Auswahldialog) und den Nutzer zum Plan befragen (Annahmen, Randfälle, Abgrenzung, Risiken, Prüfung, Rückfall). Nicht überspringen, auch nicht bei kleinen Einträgen oder wenn der Nutzer den Plan schon gelobt hat. Antworten in den Plan einarbeiten; ändert sich der Umfang spürbar, den geänderten Plan kurz zusammenfassen. Erst danach Freigabe einholen, Branch anlegen (Abschnitt 2) und umsetzen.
 - Nur ändern, was der Eintrag verlangt. Weitere Funde als neuen TODO-Eintrag vorschlagen (nächste freie ID der Gruppe, siehe `todo-add`), nicht mitmachen.
 - Nichts als erledigt melden, was nicht geprüft ist.
 

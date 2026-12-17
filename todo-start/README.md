@@ -13,7 +13,7 @@ Ohne Argument läuft [`todo-list`](../todo-list/README.md).
 3. **Weg wählen:** Argument vor Marker `Weg: Superpowers` (von `todo-add`) vor Rückfrage.
    - **A, normaler Planmodus:** `EnterPlanMode`, Plan schreiben, grillen, Freigabe. Für kleine, klare Einträge.
    - **B, Superpowers:** Brainstorming, `writing-plans`, grillen, Freigabe, `subagent-driven-development` oder `executing-plans`, `verification-before-completion`. Für unklare oder große Einträge.
-4. **Plan-Grillen (Pflicht):** vor jeder Umsetzung per `grill-dialog`.
+4. **Plan-Grillen (Pflicht):** vor jeder Umsetzung per `todo-grill-dialog`.
 5. **Branch:** erst nach Planfreigabe `todo/<ID>-<slug>` vom Ausgangsbranch, Ausgangsbranch in `branch.<name>.todo-base` festgehalten. Erster Commit: Spec und Plan, zweiter: Status 🟡 In Arbeit.
 6. **Umsetzen** in sinnvollen Commits (`caveman-commit`, TODO-ID im Betreff), nur Gefordertes ändern, weitere Funde als neuen Eintrag vorschlagen.
 7. **Abschluss:** prüfen, `TODO.md` zellweise aktualisieren (Description, 🟢, Commit-Hash), `check_todo.py`, letzter Commit `Mark <ID> done`. Freigabe-Dialog, dann `git merge --no-ff`. Aufräum-Dialog: Worktree, Branch (`-d`), Archivierung via `todo-archive`. Kurzbericht.
