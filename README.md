@@ -10,13 +10,6 @@ Das Repo ist ein Claude-Code-Plugin (`.claude-plugin/plugin.json`, Skills unter 
 claude --plugin-dir /pfad/zu/claude-todo-skills        # lokal testen
 ```
 
-Oder über den Marketplace in diesem Repo:
-
-```
-/plugin marketplace add https://git.birkenweg.walk-steinweiler.de/darkiop/claude-todo-skills.git
-/plugin install todo@claude-todo-skills
-```
-
 Skills heißen dann `/todo:todo-add` usw.; der Kurzname `/todo-add` greift, solange er eindeutig ist. Die Skripte werden über `${CLAUDE_PLUGIN_ROOT}` aufgerufen.
 
 ## Überblick
