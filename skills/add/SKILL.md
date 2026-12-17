@@ -52,11 +52,11 @@ Ist sonst alles klar, nur die Brainstorming-Frage stellen (sie entfällt nie). K
 
 ## 5. Rückmeldung
 
-Neue ID, Summary, Prio und Gruppe in einer Zeile nennen, dazu den Kurz-Hash des Commits und den Branch, auf dem er liegt. Lief gerade eine Umsetzung (`todo/*`): erwähnen, dass der Eintrag auf dem Ausgangsbranch liegt und der Umsetzungsbranch ihn erst nach einem Merge oder Rebase sieht. Ablauf-Hinweis: Umsetzung startet mit `/todo:start <ID>` (entfällt, wenn der Dialog in Abschnitt 6 erscheint und angenommen wird).
+Neue ID, Summary, Prio und Gruppe in einer Zeile nennen, dazu den Kurz-Hash des Commits und den Branch, auf dem er liegt. Lief gerade eine Umsetzung (`todo/*`): erwähnen, dass der Eintrag auf dem Ausgangsbranch liegt und der Umsetzungsbranch ihn erst nach einem Merge oder Rebase sieht. Den Turn hier **nicht beenden**: Abschnitt 6 folgt zwingend im selben Turn. Den Ablauf-Hinweis `/todo:start <ID>` nur geben, wenn in Abschnitt 6 kein Dialog erscheint.
 
-## 6. Direktstart anbieten
+## 6. Direktstart anbieten (Pflichtschritt)
 
-Erst nach der Rückmeldung aus Abschnitt 5 (ein temporärer Worktree aus 4.0 ist dann schon entfernt).
+Jeder Lauf endet hier, außer bei den beiden Ausnahmen unten. Der Dialog erscheint auch, wenn Abschnitt 2 komplett übersprungen oder Brainstorming gelaufen ist. Erst nach der Rückmeldung aus Abschnitt 5 (ein temporärer Worktree aus 4.0 ist dann schon entfernt).
 
 - **Kein Dialog**, nur Hinweis auf `/todo:start <ID>`, wenn der Eintrag nicht committet wurde (4.7 übersprungen) oder beim Start ein `todo/*`-Branch aktiv war (dann: „nach Abschluss der laufenden Umsetzung“). `todo:start` soll vom Ausgangsbranch aus starten, nicht mitten in einer Umsetzung.
 - Sonst `AskUserQuestion`: „Direkt mit `todo:start <ID>` starten?“ Optionen „Nein, nur eintragen“ und „Ja, mit todo:start starten“. Enthält die Description den Marker `Weg: Superpowers`: „Ja“ zuerst und mit „(Empfohlen)“, sonst „Nein“ zuerst.
