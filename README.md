@@ -47,6 +47,48 @@ todo-init ──► todo-add ──► todo-list ──► todo-start ──► 
 - `todo-add` committet nur `TODO.md`, immer auf dem Ausgangsbranch, und bietet danach den Direktstart an.
 - `todo-start` arbeitet in `todo/<ID>-<slug>`, plant vorher (normaler Planmodus oder Superpowers), grillt den Plan per `grill-dialog`, führt `TODO.md` nach und merged nur nach Freigabe (`--no-ff`). Danach Aufräum-Dialog, der `todo-archive` anbietet.
 
+## Flow-Diagramm
+
+```mermaid
+flowchart TD
+    subgraph Anlegen
+        direction TB
+        I["todo-init<br/>TODO.md anlegen"]
+        C["todo-convert<br/>fremde Liste umwandeln"]
+        A["todo-add<br/>Eintrag + Commit auf Ausgangsbranch"]
+        I --> A
+        C --> A
+    end
+
+    A -->|"Direktstart: Ja"| S
+    A -->|"Nein"| L
+    L["todo-list<br/>offene Einträge, Auswahl"] --> S
+
+    subgraph Umsetzen ["todo-start (Branch todo/ID-slug)"]
+        direction TB
+        S["Eintrag laden<br/>Status + Projektregeln prüfen"] --> W{"Weg?"}
+        W -->|"A: plan"| PA["EnterPlanMode<br/>Plan schreiben"]
+        W -->|"B: superpowers"| PB["Brainstorming<br/>writing-plans"]
+        PA --> G["Plan grillen<br/>grill-dialog"]
+        PB --> G
+        G --> F{"Plan frei?"}
+        F -->|"nein"| W
+        F -->|"ja"| BR["Branch anlegen<br/>Plan/Spec committen<br/>Status 🟡 In Arbeit"]
+        BR --> U["Umsetzen<br/>Commits im Branch"]
+        U --> V["Prüfen<br/>TODO.md nachführen 🟢<br/>check_todo.py"]
+        V --> M{"Merge frei?"}
+        M -->|"nein"| U
+        M -->|"ja"| MG["merge --no-ff<br/>in Ausgangsbranch"]
+        MG --> CL["Aufräum-Dialog<br/>Worktree, Branch, Archiv"]
+    end
+
+    CL -->|"Archiv gewählt"| AR["todo-archive<br/>🟢 nach TODO-done.md"]
+    CL -->|"Nichts"| E(["Ende"])
+    AR --> E
+
+    SO["todo-sort<br/>Tabelle sortieren"] -.->|"jederzeit"| A
+```
+
 ## Ablauf: wo was wann passiert
 
 Wege von `todo-start`: **A** normaler Planmodus, **B** Superpowers. Der Weg kommt als Argument,
