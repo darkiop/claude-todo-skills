@@ -1,0 +1,29 @@
+name: Sync to GitHub
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never run two syncs at once.
+concurrency:
+  group: sync-github
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push main to GitHub
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_SYNC_TOKEN }}
+          GITHUB_REPO: darkiop/claude-todo-skills
+        run: |
+          git push \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPO}.git" \
+            "HEAD:refs/heads/main"
