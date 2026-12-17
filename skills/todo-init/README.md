@@ -23,7 +23,7 @@ Die Pflegeregeln (ID-Schema, Zellformat, kein `|` in Zellen, zellweise ändern) 
 ## Prüfskript
 
 ```bash
-python3 ~/.claude/skills/todo-init/check_todo.py [TODO.md ...]
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/todo-init/check_todo.py [TODO.md ...]
 ```
 
 Prüft: 6 Zellen je Zeile, gültige und eindeutige IDs, Prio und Status aus den Legenden, Commit-Zelle nur Kurz-Hashes, Gruppe in der Legende, Hashes in der Description (Warnung), erledigte Einträge ohne Commit (Warnung). Exit 1 bei Fehlern. Jeder Skill, der eine TODO-Datei ändert, ruft es danach auf.

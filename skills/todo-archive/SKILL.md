@@ -12,7 +12,7 @@ Verschiebt alle Zeilen mit Status 🟢 Erledigt aus der TODO-Datei in `TODO-done
 1. Datei lesen. Fehlt sie: abbrechen und `todo-init` nennen.
 2. Mit dem Skript (Abschnitt „Skript“) verschieben, nicht von Hand. Zuerst immer `--dry` laufen lassen und das Ergebnis dem Nutzer nennen (Anzahl, IDs). Keine erledigten Einträge: das melden und enden.
 3. Ohne `--dry` im Aufruf: danach den echten Lauf ausführen. Bei `--dry` hier enden.
-4. Prüfen: `python3 ~/.claude/skills/todo-init/check_todo.py <TODO.md> <TODO-done.md>` ausführen (Fehler beheben bzw. melden). Dann (`git diff --stat`): Zeilenzahl in `TODO.md` sank genau um die Zahl der verschobenen Einträge, `TODO-done.md` stieg um dieselbe Zahl, keine ID doppelt oder verloren.
+4. Prüfen: `python3 ${CLAUDE_PLUGIN_ROOT}/skills/todo-init/check_todo.py <TODO.md> <TODO-done.md>` ausführen (Fehler beheben bzw. melden). Dann (`git diff --stat`): Zeilenzahl in `TODO.md` sank genau um die Zahl der verschobenen Einträge, `TODO-done.md` stieg um dieselbe Zahl, keine ID doppelt oder verloren.
 5. Nicht committen und nicht pushen. Im Bericht nennen, dass beide Dateien geändert sind.
 
 ## Verhalten
@@ -26,7 +26,7 @@ Verschiebt alle Zeilen mit Status 🟢 Erledigt aus der TODO-Datei in `TODO-done
 
 ## Skript
 
-`python3 ~/.claude/skills/todo-archive/archive_todo.py <Datei> [--dry]`. Regex und Sortierschlüssel kommen aus `todo-init/todo_common.py`. Ausgabe: verschobene und übersprungene IDs.
+`python3 ${CLAUDE_PLUGIN_ROOT}/skills/todo-archive/archive_todo.py <Datei> [--dry]`. Regex und Sortierschlüssel kommen aus `todo-init/todo_common.py`. Ausgabe: verschobene und übersprungene IDs.
 
 ## Rückmeldung
 

@@ -1,0 +1,6 @@
+{
+  "name": "todo",
+  "description": "TODO.md-Workflow: init, add, list, start, sort, archive, convert und grill-dialog",
+  "version": "0.1.0",
+  "author": { "name": "Thorsten Walk" }
+}

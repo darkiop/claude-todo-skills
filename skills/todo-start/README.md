@@ -25,4 +25,4 @@ Ohne Argument läuft [`todo-list`](../todo-list/README.md).
 - Struktur von `TODO.md` unverändert, IDs nie umbenennen oder wiederverwenden.
 - Rückfragen immer per `AskUserQuestion`.
 
-Die Tabelle „wo was wann passiert“ steht im [Skills-README](../README.md#ablauf-wo-was-wann-passiert).
+Die Tabelle „wo was wann passiert“ steht im [Skills-README](../../README.md#ablauf-wo-was-wann-passiert).

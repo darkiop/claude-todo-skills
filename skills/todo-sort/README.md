@@ -16,7 +16,7 @@ Nummern werden numerisch verglichen (`T-10` vor `T-9`), Suffixe wie `P-15b` sort
 ## Skript
 
 ```bash
-python3 ~/.claude/skills/todo-sort/sort_todo.py <Datei> [strikt]
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/todo-sort/sort_todo.py <Datei> [strikt]
 ```
 
 Fasst nur Tabellenzeilen an (Text byte-genau), bricht bei nicht zusammenhängender Tabelle ab, meldet doppelte IDs (ändert sie nicht). Regex und Sortierschlüssel kommen aus [`todo-init/todo_common.py`](../todo-init/todo_common.py).

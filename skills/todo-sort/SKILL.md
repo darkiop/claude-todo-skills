@@ -19,8 +19,8 @@ Die Standard-Sortierung passt zu `todo-add`: dort steht der neueste Eintrag am A
 ## Ablauf
 
 1. Datei lesen. Tabellenkopf, Trennzeile, Zeilen und alles außerhalb der Tabelle (Titel, Legenden, `## Gruppen`) erkennen.
-2. Mit dem Skript sortieren, nicht von Hand: `python3 ~/.claude/skills/todo-sort/sort_todo.py <Datei> [strikt]`. Es fasst nur Tabellenzeilen an (Text byte-genau), bricht bei nicht zusammenhängender Tabelle ab, nennt doppelte IDs (ändert sie nicht) und teilt Regex und Sortierschlüssel mit `todo-init/todo_common.py`.
-3. Prüfen: `python3 ~/.claude/skills/todo-init/check_todo.py <Datei>` ausführen (Fehler beheben bzw. melden). Anzahl der Tabellenzeilen vorher und nachher gleich, keine ID verloren oder doppelt (`git diff --stat` und `git diff` zeigen nur verschobene Zeilen). Bei Abweichung die Datei per `git checkout -- <Datei>` nur mit Zustimmung des Nutzers zurücksetzen und den Fehler berichten.
+2. Mit dem Skript sortieren, nicht von Hand: `python3 ${CLAUDE_PLUGIN_ROOT}/skills/todo-sort/sort_todo.py <Datei> [strikt]`. Es fasst nur Tabellenzeilen an (Text byte-genau), bricht bei nicht zusammenhängender Tabelle ab, nennt doppelte IDs (ändert sie nicht) und teilt Regex und Sortierschlüssel mit `todo-init/todo_common.py`.
+3. Prüfen: `python3 ${CLAUDE_PLUGIN_ROOT}/skills/todo-init/check_todo.py <Datei>` ausführen (Fehler beheben bzw. melden). Anzahl der Tabellenzeilen vorher und nachher gleich, keine ID verloren oder doppelt (`git diff --stat` und `git diff` zeigen nur verschobene Zeilen). Bei Abweichung die Datei per `git checkout -- <Datei>` nur mit Zustimmung des Nutzers zurücksetzen und den Fehler berichten.
 4. Nicht committen.
 
 ## Rückmeldung

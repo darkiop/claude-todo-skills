@@ -58,7 +58,7 @@ Ist alles eindeutig, ohne Fragen weitermachen.
 ## 5. Prüfen und berichten
 
 1. Zählen: Anzahl Einträge in der Quelle gegen Zeilen im Ziel. Abweichungen nennen (zusammengelegte, verworfene, nicht erkannte Einträge).
-2. `python3 ~/.claude/skills/todo-init/check_todo.py <Zieldatei>` ausführen; Fehler beheben. Stichprobe: Tabelle hat überall 6 Spalten, keine doppelten IDs, Status- und Prio-Werte stammen aus den Legenden.
+2. `python3 ${CLAUDE_PLUGIN_ROOT}/skills/todo-init/check_todo.py <Zieldatei>` ausführen; Fehler beheben. Stichprobe: Tabelle hat überall 6 Spalten, keine doppelten IDs, Status- und Prio-Werte stammen aus den Legenden.
 3. Kurzbericht: Zieldatei, Anzahl Einträge je Status, Gruppen mit Buchstaben, Annahmen (Standard-Prio, geratene Zuordnungen), Unklares zur manuellen Durchsicht.
 
 ## Regeln

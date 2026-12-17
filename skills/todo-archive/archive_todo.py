@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verschiebt Eintraege mit Status Erledigt aus TODO.md nach TODO-done.md.
 
-Aufruf: python3 ~/.claude/skills/todo-archive/archive_todo.py [TODO.md] [--dry]
+Aufruf: python3 ${CLAUDE_PLUGIN_ROOT}/skills/todo-archive/archive_todo.py [TODO.md] [--dry]
 """
 import os
 import sys

@@ -23,7 +23,7 @@ Verschiebt alle Einträge mit Status 🟢 Erledigt aus `TODO.md` nach `TODO-done
 ## Skript
 
 ```bash
-python3 ~/.claude/skills/todo-archive/archive_todo.py <Datei> [--dry]
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/todo-archive/archive_todo.py <Datei> [--dry]
 ```
 
 Gibt verschobene und übersprungene IDs aus. Regex und Sortierschlüssel aus [`todo-init/todo_common.py`](../todo-init/todo_common.py).

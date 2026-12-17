@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sortiert die TODO-Tabelle absteigend nach ID.
 
-Aufruf: python3 ~/.claude/skills/todo-sort/sort_todo.py [TODO.md] [strikt]
+Aufruf: python3 ${CLAUDE_PLUGIN_ROOT}/skills/todo-sort/sort_todo.py [TODO.md] [strikt]
 """
 import os
 import sys

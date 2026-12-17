@@ -53,7 +53,7 @@ Zeilenformat (eine Zeile je Eintrag, Spalte Commit leer, solange es keinen Commi
 
 ## Prüfskript (nach jedem Schreiben ausführen)
 
-`python3 ~/.claude/skills/todo-init/check_todo.py [TODO.md ...]` prüft: 6 Zellen je Zeile, gültige und eindeutige IDs, Prio und Status aus den Legenden, Commit-Zelle nur Hashes, Gruppe in der Legende, Hinweise auf Hashes in der Description und erledigte Einträge ohne Commit. Exit 1 bei Fehlern. Jeder Skill, der eine TODO-Datei schreibt (`todo-init`, `todo-add`, `todo-start`, `todo-sort`, `todo-convert`, `todo-archive`), führt es danach aus und behebt Fehler, bevor er committet oder Erfolg meldet. Fehler nie durchreichen.
+`python3 ${CLAUDE_PLUGIN_ROOT}/skills/todo-init/check_todo.py [TODO.md ...]` prüft: 6 Zellen je Zeile, gültige und eindeutige IDs, Prio und Status aus den Legenden, Commit-Zelle nur Hashes, Gruppe in der Legende, Hinweise auf Hashes in der Description und erledigte Einträge ohne Commit. Exit 1 bei Fehlern. Jeder Skill, der eine TODO-Datei schreibt (`todo-init`, `todo-add`, `todo-start`, `todo-sort`, `todo-convert`, `todo-archive`), führt es danach aus und behebt Fehler, bevor er committet oder Erfolg meldet. Fehler nie durchreichen.
 
 ## Regeln
 

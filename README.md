@@ -2,17 +2,34 @@
 
 Sieben Skills, die eine `TODO.md` im Projektstamm anlegen, pflegen und Einträge daraus umsetzen. Jeder Skill hat im eigenen Ordner eine `README.md` mit Details, die Definition steht in der jeweiligen `SKILL.md`.
 
+## Installation (Plugin)
+
+Das Repo ist ein Claude-Code-Plugin (`.claude-plugin/plugin.json`, Skills unter `skills/`).
+
+```bash
+claude --plugin-dir /pfad/zu/claude-todo-skills        # lokal testen
+```
+
+Oder über den Marketplace in diesem Repo:
+
+```
+/plugin marketplace add https://git.birkenweg.walk-steinweiler.de/darkiop/claude-todo-skills.git
+/plugin install todo@claude-todo-skills
+```
+
+Skills heißen dann `/todo:todo-add` usw.; der Kurzname `/todo-add` greift, solange er eindeutig ist. Die Skripte werden über `${CLAUDE_PLUGIN_ROOT}` aufgerufen.
+
 ## Überblick
 
 | Skill | Aufruf | Zweck |
 |---|---|---|
-| [`todo-init`](todo-init/README.md) | `/todo-init` | Legt `TODO.md` in fester Struktur an. Enthält auch die gemeinsamen Hilfsdateien. |
-| [`todo-convert`](todo-convert/README.md) | `/todo-convert <pfad>` | Wandelt eine fremd aufgebaute TODO-Datei in das Format um. |
-| [`todo-add`](todo-add/README.md) | `/todo-add <beschreibung>` | Trägt einen neuen Eintrag ein (Fragerunde, optional Brainstorming, Commit). |
-| [`todo-list`](todo-list/README.md) | `/todo-list [all]` | Listet Einträge und bietet an, einen umzusetzen. |
-| [`todo-sort`](todo-sort/README.md) | `/todo-sort [pfad] [strikt]` | Sortiert die Tabelle absteigend nach ID. |
-| [`todo-archive`](todo-archive/README.md) | `/todo-archive [pfad] [--dry]` | Verschiebt 🟢 Erledigte nach `TODO-done.md`. |
-| [`todo-start`](todo-start/README.md) | `/todo-start <ID> [plan\|superpowers]` | Setzt einen Eintrag um: Plan, eigener Branch, Merge nach Freigabe. |
+| [`todo-init`](skills/todo-init/README.md) | `/todo-init` | Legt `TODO.md` in fester Struktur an. Enthält auch die gemeinsamen Hilfsdateien. |
+| [`todo-convert`](skills/todo-convert/README.md) | `/todo-convert <pfad>` | Wandelt eine fremd aufgebaute TODO-Datei in das Format um. |
+| [`todo-add`](skills/todo-add/README.md) | `/todo-add <beschreibung>` | Trägt einen neuen Eintrag ein (Fragerunde, optional Brainstorming, Commit). |
+| [`todo-list`](skills/todo-list/README.md) | `/todo-list [all]` | Listet Einträge und bietet an, einen umzusetzen. |
+| [`todo-sort`](skills/todo-sort/README.md) | `/todo-sort [pfad] [strikt]` | Sortiert die Tabelle absteigend nach ID. |
+| [`todo-archive`](skills/todo-archive/README.md) | `/todo-archive [pfad] [--dry]` | Verschiebt 🟢 Erledigte nach `TODO-done.md`. |
+| [`todo-start`](skills/todo-start/README.md) | `/todo-start <ID> [plan\|superpowers]` | Setzt einen Eintrag um: Plan, eigener Branch, Merge nach Freigabe. |
 | `todo-grill-dialog` | `/todo-grill-dialog <Thema>` | Wrapper um `mattpocock-skills:grilling`: jede Fragerunde als Auswahldialog (`AskUserQuestion`), Empfehlung zuerst. `todo-start` nutzt ihn zum Plan-Grillen. |
 
 ## Dateiformat
@@ -130,9 +147,9 @@ Branch.
 | `todo-archive/archive_todo.py` | `todo-archive`, Aufräum-Dialog von `todo-start` |
 
 ```bash
-python3 ~/.claude/skills/todo-init/check_todo.py [TODO.md ...]   # Exit 1 bei Fehlern
-python3 ~/.claude/skills/todo-sort/sort_todo.py <Datei> [strikt]
-python3 ~/.claude/skills/todo-archive/archive_todo.py <Datei> [--dry]
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/todo-init/check_todo.py [TODO.md ...]   # Exit 1 bei Fehlern
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/todo-sort/sort_todo.py <Datei> [strikt]
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/todo-archive/archive_todo.py <Datei> [--dry]
 ```
 
 ## Regeln für alle Skills
