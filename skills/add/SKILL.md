@@ -11,7 +11,7 @@ Argument: freier Text zum neuen Eintrag (Problem, Idee, Fundstelle). Gibt es noc
 
 ## 1. Vorbereiten
 
-1. `TODO.md` lesen: Gruppen (Abschnitt `## Gruppen`), höchste vergebene Nummer je Gruppe, Stil der vorhandenen Descriptions.
+1. `TODO.md` lesen (fehlt die Spalte `Erstellt`: nach den Pflegeregeln in `todo:init` migrieren, im Arbeitsbaum aus 4.0 und vor dem Schreiben): Gruppen (Abschnitt `## Gruppen`), höchste vergebene Nummer je Gruppe, Stil der vorhandenen Descriptions.
 2. Übergebenen Text auswerten und daraus Entwürfe ableiten: Summary, Description, Gruppe, Prio. Dubletten prüfen: ähnlicher offener Eintrag vorhanden? Dann nennen und per `AskUserQuestion` fragen, ob ergänzen statt neu anlegen.
 3. Kurz im Code prüfen (nur lesen), wenn Dateipfade, Ursache oder Ist-Zustand schnell feststellbar sind. Der Eintrag soll konkret sein: Fundstelle, Ursache, Lösungsansatz mit Dateipfaden in Backticks.
 
@@ -44,7 +44,7 @@ Ist sonst alles klar, nur die Brainstorming-Frage stellen (sie entfällt nie). K
 
 1. ID: Gruppenbuchstabe plus nächste freie Nummer der Gruppe, zweistellig (`T-36`). Nie eine vorhandene oder frühere Nummer verwenden. Wegen paralleler Sitzungen und Branches die höchste Nummer aus **allen** Branches bestimmen: `git grep -ohE '^\| <Buchstabe>-[0-9]+' $(git for-each-ref --format='%(refname)' refs/heads) -- <TODO-Datei>` und das Maximum plus 1 nehmen (nicht nur die Datei im Arbeitsverzeichnis). Auch `TODO-done.md` im selben Verzeichnis einbeziehen (Pfadliste `-- <TODO-Datei> <TODO-done-Datei>`): `todo:archive` verschiebt erledigte Einträge dorthin, ihre IDs dürfen nicht neu vergeben werden.
 2. Neue Gruppe: Buchstabe und Name unter `## Gruppen` ergänzen.
-3. Zeile im Format der Tabelle: `| ID | Summary | Description | Prio | Commit | Status |`. Commit leer, Status standardmäßig `🔵 Offen`. Summary ein kurzer Titel, Description sachlich im Stil der vorhandenen Einträge. Kein `|` (auch nicht in Backticks oder Pfad-Alternativen wie `specs|plans`, stattdessen „und“ oder `/`) und keine Zeilenumbrüche in Zellen. Keine Commit-Hashes in die Description.
+3. Zeile im Format der Tabelle: `| ID | Erstellt | Summary | Description | Prio | Commit | Status |`. Erstellt = heutiges Datum (`date +%F`), Commit leer, Status standardmäßig `🔵 Offen`. Summary ein kurzer Titel, Description sachlich im Stil der vorhandenen Einträge. Kein `|` (auch nicht in Backticks oder Pfad-Alternativen wie `specs|plans`, stattdessen „und“ oder `/`) und keine Zeilenumbrüche in Zellen. Keine Commit-Hashes in die Description.
 4. Position: ist die Tabelle nach Gruppen sortiert (Ergebnis von `todo:sort`, Standard), den Eintrag an den **Anfang seines Gruppenblocks** setzen (Nummern absteigend). Sonst oben, direkt unter der Kopfzeile (neueste zuerst), sofern die Datei nicht erkennbar anders sortiert ist.
 5. Struktur der Datei sonst unverändert lassen.
 6. **Prüfen:** `python3 ${CLAUDE_PLUGIN_ROOT}/skills/init/check_todo.py <TODO-Datei>` ausführen; bei Fehler beheben, erst dann committen.

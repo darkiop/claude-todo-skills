@@ -33,15 +33,16 @@ Skills heißen dann `/todo:add`, `/todo:start` usw. Die Skripte werden über `${
 **Status:** 🔵 Offen · 🟡 In Arbeit · 🟢 Erledigt · ⚪ Zurückgestellt · 🔴 Blockiert
 **Prio:** 🔥 Hoch · 🔸 Mittel · 🔹 Niedrig
 
-| ID | Summary | Description | Prio | Commit | Status |
-|----|---------|-------------|------|--------|--------|
-| T-01 | Kurztitel | Ist-Zustand, Ursache, Umsetzung mit `Pfaden`. | 🔸 Mittel | abc1234 | 🔵 Offen |
+| ID | Erstellt | Summary | Description | Prio | Commit | Status |
+|----|----------|---------|-------------|------|--------|--------|
+| T-01 | 2026-01-31 | Kurztitel | Ist-Zustand, Ursache, Umsetzung mit `Pfaden`. | 🔸 Mittel | abc1234 | 🔵 Offen |
 
 ## Gruppen
 - **T** Theme · **A** Barrierefreiheit
 ```
 
 - **ID:** Gruppenbuchstabe + zweistellige Nummer (`T-01`), nie wiederverwendet.
+- **Erstellt:** Anlagedatum `YYYY-MM-DD`; ältere Dateien ergänzt [`migrate_todo.py`](skills/init/README.md).
 - **Commit:** nur Kurz-Hashes, kommagetrennt, sonst leer.
 - Zellen enthalten nie `|` und keine Zeilenumbrüche; Zeilen werden zellweise geändert.
 - Erledigte und zurückgestellte Einträge wandern per `todo:archive` nach `TODO-done.md` (gleiches Format).

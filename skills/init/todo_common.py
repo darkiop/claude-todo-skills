@@ -10,6 +10,11 @@ def zellen(zeile):
     return [c.strip() for c in zeile.strip().strip("|").split("|")]
 
 
+def hat_erstellt(zeilen):
+    kopf = next((z for z in zeilen if z.startswith("| ID")), "")
+    return "Erstellt" in zellen(kopf)
+
+
 def gruppen_rang(text):
     """Gruppenbuchstaben in der Reihenfolge von '## Gruppen' -> Rang."""
     buchstaben = re.findall(r"\*\*([A-Z])\*\*", text.split("## Gruppen")[-1])

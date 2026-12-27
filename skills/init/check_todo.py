@@ -8,10 +8,11 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from todo_common import ID_RE, ROW_RE, zellen  # noqa: E402
+from todo_common import ID_RE, ROW_RE, hat_erstellt, zellen  # noqa: E402
 
 STATUS = {"🔵 Offen", "🟡 In Arbeit", "🟢 Erledigt", "⚪ Zurückgestellt", "🔴 Blockiert"}
 PRIO = {"🔥 Hoch", "🔸 Mittel", "🔹 Niedrig"}
+DATUM = re.compile(r"^(\d{4}-\d{2}-\d{2})?$")
 HASHES = re.compile(r"^[0-9a-f]{7,40}(, [0-9a-f]{7,40})*$")
 # Hash in Text: mind. eine Ziffer und ein Buchstabe a-f, damit Woerter wie "deadbeef" nicht zaehlen
 HASH_IM_TEXT = re.compile(r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b")
@@ -27,15 +28,19 @@ def pruefe(pfad):
     tabelle = [(n, z) for n, z in enumerate(zeilen, 1) if z.startswith("|")]
     if not tabelle or not tabelle[0][1].startswith("| ID") or len(tabelle) < 2 or not tabelle[1][1].startswith("|--"):
         fehler.append(f"{pfad}: Tabellenkopf '| ID | ...' mit Trennzeile fehlt")
+    if tabelle and not hat_erstellt(zeilen):
+        skript = os.path.join(os.path.dirname(os.path.abspath(__file__)), "migrate_todo.py")
+        fehler.append(f"{pfad}: Spalte 'Erstellt' fehlt, migrieren mit: python3 {skript} {pfad}")
+        return fehler, warnungen
     for n, z in tabelle[2:]:
         if not ROW_RE.match(z):
             fehler.append(f"{pfad}:{n}: Tabellenzeile ohne gueltige ID (Format X-01)")
             continue
         c = zellen(z)
-        if len(c) != 6:
-            fehler.append(f"{pfad}:{n}: {len(c)} Zellen statt 6 (ein `|` im Text? Escapen oder umschreiben)")
+        if len(c) != 7:
+            fehler.append(f"{pfad}:{n}: {len(c)} Zellen statt 7 (ein `|` im Text? Escapen oder umschreiben)")
             continue
-        i, summary, desc, prio, commit, status = c
+        i, erstellt, summary, desc, prio, commit, status = c
         if not ID_RE.match(i):
             fehler.append(f"{pfad}:{n}: ungueltige ID {i!r}")
         if i in ids:
@@ -45,6 +50,8 @@ def pruefe(pfad):
             warnungen.append(f"{pfad}:{n}: Gruppe {i[:1]} fehlt unter '## Gruppen'")
         if not summary or not desc:
             fehler.append(f"{pfad}:{n}: {i} Summary oder Description leer")
+        if not DATUM.match(erstellt):
+            fehler.append(f"{pfad}:{n}: {i} Erstellt {erstellt!r}: YYYY-MM-DD oder leer")
         if prio not in PRIO:
             fehler.append(f"{pfad}:{n}: {i} Prio {prio!r} nicht in der Legende")
         if status not in STATUS:

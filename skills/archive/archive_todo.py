@@ -7,7 +7,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "init"))
-from todo_common import ROW_RE, gruppen_rang, sortschluessel, tabellenzeilen, zellen  # noqa: E402
+from todo_common import ROW_RE, gruppen_rang, hat_erstellt, sortschluessel, tabellenzeilen, zellen  # noqa: E402
 
 dry = "--dry" in sys.argv[1:]
 args = [a for a in sys.argv[1:] if a != "--dry"]
@@ -27,6 +27,9 @@ else:
     dt[0] = "# TODOs (erledigt)"
     gi = next((i for i, z in enumerate(zeilen) if z.startswith("## Gruppen")), None)
     dt += [""] + (zeilen[gi:] if gi is not None else [])
+
+if hat_erstellt(dt) != hat_erstellt(zeilen):
+    sys.exit("Spalten von TODO.md und TODO-done.md verschieden, erst migrate_todo.py ausfuehren")
 
 vorhandene = {ROW_RE.match(z).group(0) for z in dt if ROW_RE.match(z)}
 verschoben = [i for i in fertig if ROW_RE.match(zeilen[i]).group(0) not in vorhandene]
