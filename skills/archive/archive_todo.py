@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verschiebt Eintraege mit Status Erledigt aus TODO.md nach TODO-done.md.
+"""Verschiebt Eintraege mit Status Erledigt oder Zurueckgestellt aus TODO.md nach TODO-done.md.
 
 Aufruf: python3 ${CLAUDE_PLUGIN_ROOT}/skills/archive/archive_todo.py [TODO.md] [--dry]
 """
@@ -13,9 +13,9 @@ dry = "--dry" in sys.argv[1:]
 args = [a for a in sys.argv[1:] if a != "--dry"]
 pfad = args[0] if args else "TODO.md"
 zeilen = open(pfad, encoding="utf-8").read().split("\n")
-fertig = [i for i in tabellenzeilen(zeilen) if "🟢" in zellen(zeilen[i])[-1]]
+fertig = [i for i in tabellenzeilen(zeilen) if any(s in zellen(zeilen[i])[-1] for s in ("🟢", "⚪"))]
 if not fertig:
-    print("keine erledigten Eintraege")
+    print("keine erledigten oder zurueckgestellten Eintraege")
     sys.exit(0)
 
 ziel = os.path.join(os.path.dirname(os.path.abspath(pfad)), "TODO-done.md")

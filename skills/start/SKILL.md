@@ -11,7 +11,7 @@ Argumente: eine TODO-ID (`T-35`) und optional der Weg (`plan` oder `superpowers`
 
 ## 1. Eintrag laden
 
-1. `TODO.md` im Projektstamm lesen, Zeile mit der ID suchen. Nicht gefunden: in `TODO-done.md` (gleiches Verzeichnis) suchen. Dort vorhanden: melden, dass der Eintrag erledigt und archiviert ist, und per `AskUserQuestion` nachfragen, ob er erneut bearbeitet werden soll (Zeile dann zurück nach `TODO.md` verschieben). Sonst abbrechen und ähnliche IDs nennen.
+1. `TODO.md` im Projektstamm lesen, Zeile mit der ID suchen. Nicht gefunden: in `TODO-done.md` (gleiches Verzeichnis) suchen. Dort vorhanden: melden, dass der Eintrag archiviert ist (mit Status: 🟢 Erledigt oder ⚪ Zurückgestellt), und per `AskUserQuestion` nachfragen, ob er erneut bearbeitet werden soll (Zeile dann zurück nach `TODO.md` verschieben). Sonst abbrechen und ähnliche IDs nennen.
 2. Status prüfen. Jeweils per `AskUserQuestion` nachfragen: 🟢 Erledigt: ob wirklich erneut bearbeitet werden soll. 🔴 Blockiert: Grund aus der Description nennen. ⚪ Zurückgestellt: ob fortgefahren werden soll.
 3. Projektregeln lesen, soweit vorhanden (`AGENTS.md`, `CLAUDE.md`, `migration/README.md` o. Ä.). Dort genannte Verträge und „Nicht ändern“-Listen gelten.
 4. Summary, Description, Prio und Verweise (andere IDs, Links, Dateipfade) zusammenfassen. Verwiesene Einträge ebenfalls lesen.
@@ -91,7 +91,7 @@ Kein `EnterPlanMode`: Die Superpowers-Skills schreiben Entwurf und Plan als Date
 5. **Aufräumen (Dialog):** direkt nach erfolgreichem Merge (Schritt 4, `git status` sauber) mit `AskUserQuestion` (Multi-Select) fragen, was aufgeräumt wird. Optionen:
    - „Branch lokal löschen“ (Empfohlen): `git branch -d todo/<ID>-<slug>`, nie `-D`; schlägt es fehl, melden und stehen lassen.
    - „Worktree entfernen“: `git worktree remove`, nur anbieten, wenn `git worktree list` einen Worktree für den Branch zeigt; läuft vor dem Branch-Löschen.
-   - „Erledigte Einträge archivieren“: Skill `todo:archive` (`TODO.md` nach `TODO-done.md`). Ändert beide Dateien im Ausgangsbranch, ohne Commit (Regel: nie auf dem Ausgangsbranch committen); im Bericht nennen.
+   - „Erledigte und zurückgestellte Einträge archivieren“: Skill `todo:archive` (`TODO.md` nach `TODO-done.md`). Ändert beide Dateien im Ausgangsbranch, ohne Commit (Regel: nie auf dem Ausgangsbranch committen); im Bericht nennen.
    - „Nichts aufräumen“: schließt die übrigen aus. Ohne Zustimmung bleibt alles stehen.
    Reihenfolge der Ausführung: Worktree, Branch, Archiv. Nie pushen, außer der Nutzer verlangt es.
 6. **Kurzbericht:** was geändert, wie geprüft, Branch und Merge-Stand, was aufgeräumt wurde (bei Archivierung: uncommittete Änderungen in `TODO.md` und `TODO-done.md`), was offen.

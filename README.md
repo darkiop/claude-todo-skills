@@ -21,7 +21,7 @@ Skills heißen dann `/todo:add`, `/todo:start` usw. Die Skripte werden über `${
 | [`todo:add`](skills/add/README.md) | `/todo:add <beschreibung>` | Trägt einen neuen Eintrag ein (Fragerunde, optional Brainstorming, Commit). |
 | [`todo:list`](skills/list/README.md) | `/todo:list [all]` | Listet Einträge und bietet an, einen umzusetzen. |
 | [`todo:sort`](skills/sort/README.md) | `/todo:sort [pfad] [strikt]` | Sortiert die Tabelle absteigend nach ID. |
-| [`todo:archive`](skills/archive/README.md) | `/todo:archive [pfad] [--dry]` | Verschiebt 🟢 Erledigte nach `TODO-done.md`. |
+| [`todo:archive`](skills/archive/README.md) | `/todo:archive [pfad] [--dry]` | Verschiebt 🟢 Erledigte und ⚪ Zurückgestellte nach `TODO-done.md`. |
 | [`todo:start`](skills/start/README.md) | `/todo:start <ID> [plan\|superpowers]` | Setzt einen Eintrag um: Plan, eigener Branch, Merge nach Freigabe. |
 | `todo:grill-dialog` | `/todo:grill-dialog <Thema>` | Wrapper um `mattpocock-skills:grilling`: jede Fragerunde als Auswahldialog (`AskUserQuestion`), Empfehlung zuerst. `todo:start` nutzt ihn zum Plan-Grillen. |
 
@@ -44,7 +44,7 @@ Skills heißen dann `/todo:add`, `/todo:start` usw. Die Skripte werden über `${
 - **ID:** Gruppenbuchstabe + zweistellige Nummer (`T-01`), nie wiederverwendet.
 - **Commit:** nur Kurz-Hashes, kommagetrennt, sonst leer.
 - Zellen enthalten nie `|` und keine Zeilenumbrüche; Zeilen werden zellweise geändert.
-- Erledigte Einträge wandern per `todo:archive` nach `TODO-done.md` (gleiches Format).
+- Erledigte und zurückgestellte Einträge wandern per `todo:archive` nach `TODO-done.md` (gleiches Format).
 
 ## Typischer Ablauf
 
@@ -93,7 +93,7 @@ flowchart TD
         MG --> CL["Aufräum-Dialog<br/>Worktree, Branch, Archiv"]
     end
 
-    CL -->|"Archiv gewählt"| AR["todo:archive<br/>🟢 nach TODO-done.md"]
+    CL -->|"Archiv gewählt"| AR["todo:archive<br/>🟢/⚪ nach TODO-done.md"]
     CL -->|"Nichts"| E(["Ende"])
     AR --> E
 
