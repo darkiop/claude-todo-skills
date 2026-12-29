@@ -56,7 +56,7 @@ todo:init ──► todo:add ──► todo:list ──► todo:start ──► 
 
 `todo:convert` ersetzt `todo:init`, wenn schon eine andere TODO-Liste existiert. `todo:sort` hält die Tabelle zwischendurch geordnet.
 
-- `todo:add` committet nur `TODO.md`, immer auf dem Ausgangsbranch, und bietet danach den Direktstart an.
+- `todo:add` committet nur `TODO.md`, immer auf dem Hauptbranch (`main`/`master`), auch wenn ein anderer Branch ausgecheckt ist. Den Direktstart bietet es nur an, wenn der Hauptbranch ausgecheckt ist.
 - `todo:start` arbeitet in `todo/<ID>-<slug>`, plant vorher (normaler Planmodus oder Superpowers), grillt den Plan per `todo:grill-dialog`, führt `TODO.md` nach und merged nur nach Freigabe (`--no-ff`). Danach Aufräum-Dialog, der `todo:archive` anbietet.
 
 ## Flow-Diagramm
@@ -67,7 +67,7 @@ flowchart TD
         direction TB
         I["todo:init<br/>TODO.md anlegen"]
         C["todo:convert<br/>fremde Liste umwandeln"]
-        A["todo:add<br/>Eintrag + Commit auf Ausgangsbranch"]
+        A["todo:add<br/>Eintrag + Commit auf Hauptbranch"]
         I --> A
         C --> A
     end
@@ -115,7 +115,7 @@ oder aus einer Rückfrage; Argument vor Marker vor Rückfrage.
 | Plan grillen (`todo:grill-dialog`) | nein | ja, vor `ExitPlanMode` | ja, nach dem Plan | wie B |
 | Freigabe | nein | `ExitPlanMode` | Freigabe des Plans | wie B |
 | Branch `todo/<ID>-<slug>` | nein | nach Freigabe, vor der ersten Änderung | wie A | wie A |
-| Commits | ja: nur `TODO.md`, auf dem Ausgangsbranch (nie auf `todo/*`; bei laufender Umsetzung über Worktree) | im Branch: zuerst Plan-Datei, dann Umsetzung in Schritten | im Branch: zuerst Spec und Plan, dann Umsetzung in Schritten | wie B |
+| Commits | ja: nur `TODO.md`, auf dem Hauptbranch (ist ein anderer Branch ausgecheckt, über Worktree) | im Branch: zuerst Plan-Datei, dann Umsetzung in Schritten | im Branch: zuerst Spec und Plan, dann Umsetzung in Schritten | wie B |
 | Umsetzung | nein | Plan abarbeiten | `subagent-driven-development` oder `executing-plans` | wie B |
 | Prüfen | nein | Befehle aus dem Plan | `verification-before-completion` | wie B |
 | `TODO.md` nachführen | neuer Eintrag | Description, Status, Commit-Hash, im Branch | wie A | wie A |

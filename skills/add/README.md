@@ -12,12 +12,12 @@ Gibt es noch keine `TODO.md`, bietet der Skill zuerst [`todo:init`](../init/READ
 2. **Fragerunde:** höchstens eine Runde (bis 4 Fragen) per `AskUserQuestion`: Gruppe, Prio, fehlende Kerninfo, optional ein Brainstorming.
 3. **Brainstorming (nur bei „Ja“):** `superpowers:brainstorming` schärft den Eintrag, legt aber keine Dateien an. Ergebnis wandert in die Description, am Ende steht der Marker `Weg: Superpowers (Brainstorming erfolgt).`, den `todo:start` erkennt.
 4. **Eintragen:**
-   - Zielbranch bestimmen: immer der Ausgangsbranch, nie ein `todo/*`-Branch (bei laufender Umsetzung über `branch.<name>.todo-base` und temporären Worktree).
+   - Zielbranch ist immer der Hauptbranch (`origin/HEAD`, sonst `main` oder `master`), auch wenn ein anderer Branch ausgecheckt ist (dann über temporären Worktree, ohne Checkout oder Stash).
    - ID = Gruppenbuchstabe + nächste freie Nummer, höchste Nummer über **alle** Branches ermittelt.
    - Zeile an den Anfang des Gruppenblocks, Status `🔵 Offen`, Commit leer.
    - Prüfen mit `check_todo.py`, dann nur die TODO-Datei committen (Nachricht via `caveman-commit`).
 5. **Rückmeldung:** ID, Summary, Prio, Gruppe, Kurz-Hash, Branch.
-6. **Direktstart:** Dialog „Direkt mit `todo:start <ID>` starten?“ (bei Marker mit „Ja“ als Empfehlung).
+6. **Direktstart:** Dialog „Direkt mit `todo:start <ID>` starten?“ (bei Marker mit „Ja“ als Empfehlung). Ist nicht der Hauptbranch ausgecheckt, nur ein Hinweis.
 
 ## Regeln
 
